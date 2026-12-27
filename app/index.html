@@ -16,7 +16,7 @@
     --k:#D9EAD3; --k-ink:#2F5A2A; --i:#6AA84F; --i-ink:#FFFFFF; --pause:#C9C9C4; --pause-ink:#444;
     --tennis:#E0644F; --laufen:#F0A23A; --kochen:#4A7BD0; --buero:#7A8BA6; --hbuero:#B4BFCF;
     --g0:#3F9A57; --g1:#8CC15E; --g2:#E4B93B; --g3:#EE8A3A; --g4:#D9483B;
-    --m0:#CFE6D2; --m1:#DDE8BE; --m2:#F3E4AE; --m3:#F5CDA8; --m4:#F0B5AE; --line2:#EDEBE3;
+    --m0:#CFE6D2; --m1:#DDE8BE; --m2:#F3E4AE; --m3:#F5CDA8; --m4:#F0B5AE; --line2:#EDEBE3; --hit:#FFF3C4; --hit-ink:#3A3010;
     --focus:#2F6B3F; --shadow:0 6px 24px rgba(30,42,34,.12);
     color-scheme:light;
   }
@@ -24,13 +24,13 @@
     :root:not([data-theme="light"]){
       --bg:#151A17; --surface:#1F2622; --surface2:#28302B; --line:#37403A; --ink:#EEF1EC; --ink2:#B4BDB6; --ink3:#7E8781;
       --accent:#7FC08F; --accent-ink:#0F1A12; --accent-soft:#25382B;
-      --k:#3A5A35; --k-ink:#D9EAD3; --i:#5E9A45; --pause:#4A4F4B; --pause-ink:#E0E0E0; --shadow:0 6px 24px rgba(0,0,0,.4); color-scheme:dark; --m0:#3E6A48; --m1:#5A6E3A; --m2:#7A6A2A; --m3:#7A4E2A; --m4:#7A3A34; --line2:#2E3631; --syink:#EEF1EC;
+      --k:#3A5A35; --k-ink:#D9EAD3; --i:#5E9A45; --pause:#4A4F4B; --pause-ink:#E0E0E0; --shadow:0 6px 24px rgba(0,0,0,.4); color-scheme:dark; --m0:#3E6A48; --m1:#5A6E3A; --m2:#7A6A2A; --m3:#7A4E2A; --m4:#7A3A34; --line2:#2E3631; --syink:#EEF1EC; --hit:#4A4220; --hit-ink:#F5EBC4;
     }
   }
   :root[data-theme="dark"]{
     --bg:#151A17; --surface:#1F2622; --surface2:#28302B; --line:#37403A; --ink:#EEF1EC; --ink2:#B4BDB6; --ink3:#7E8781;
     --accent:#7FC08F; --accent-ink:#0F1A12; --accent-soft:#25382B;
-    --k:#3A5A35; --k-ink:#D9EAD3; --i:#5E9A45; --pause:#4A4F4B; --pause-ink:#E0E0E0; --shadow:0 6px 24px rgba(0,0,0,.4); color-scheme:dark; --m0:#3E6A48; --m1:#5A6E3A; --m2:#7A6A2A; --m3:#7A4E2A; --m4:#7A3A34; --line2:#2E3631; --syink:#EEF1EC;
+    --k:#3A5A35; --k-ink:#D9EAD3; --i:#5E9A45; --pause:#4A4F4B; --pause-ink:#E0E0E0; --shadow:0 6px 24px rgba(0,0,0,.4); color-scheme:dark; --m0:#3E6A48; --m1:#5A6E3A; --m2:#7A6A2A; --m3:#7A4E2A; --m4:#7A3A34; --line2:#2E3631; --syink:#EEF1EC; --hit:#4A4220; --hit-ink:#F5EBC4;
   }
   *{box-sizing:border-box}
   html,body{height:100%}
@@ -149,6 +149,7 @@
   button.goalline{padding:4px 0 2px}
   .item.goal{width:100%;text-align:left;font-size:14px;padding:9px 0}
   .item.goal .t b{display:inline;font-weight:600}
+  .item.goal .t small{display:block;margin-top:1px}
   .item.goal .go,.goalpick .go{color:var(--ink3);font-size:13px;font-weight:600}
   .goalpick{display:flex;align-items:center;gap:8px;width:100%;text-align:left;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-size:14px}
   /* Dosis im Training: Chip-Knopf, Tipp öffnet „Heute abweichend“ */
@@ -258,6 +259,7 @@
     nav.tabs .bar{max-width:none;width:100%;height:100%;grid-template-columns:1fr;grid-auto-rows:min-content;align-content:center;gap:6px;border-top:0;border-right:1px solid var(--line);padding:6px 6px 6px calc(6px + env(safe-area-inset-left,0px))}
     nav.tabs button{font-size:10px;padding:6px 0}
     html.kalq .proto,html.kalq .top{display:none}
+    html.kalq th.anath .tog{display:inline}
     html.kalq .app{max-width:none;border:0}
     html.kalq main{padding:8px 12px 24px;gap:10px}
     html.kalq table.kalm{width:100%}
@@ -370,6 +372,7 @@
   .zleer{font-size:13px;color:var(--ink2)}
   /* zugeklappte Karte: Ziel-Kästchen unter dem Namen */
   select.posf{width:auto;max-width:100%}
+  .tdesc{white-space:pre-line;font-size:14px;line-height:1.45;color:var(--ink)}
   .ex .name small.posinfo{margin-top:2px;font-size:11.5px;color:var(--ink3)}
   .zchips{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-top:5px}
   .zchips .zl{font-size:11px;color:var(--ink2);margin-right:2px}
@@ -466,6 +469,66 @@
   .dayx .hint{font-size:11px}
   .sytile{display:inline-block;min-width:26px;padding:2px 5px;border-radius:6px;font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:600;text-align:center;background:var(--surface);color:var(--ink2)}
   .warn{background:#FBECEA;color:#7A2A22;border-radius:10px;padding:8px 10px;font-size:13px}
+  /* „Später am Tag“ zugeklappt: Uhrzeit je Eintrag (1.0.29) */
+  .abt{font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:600;color:var(--ink2);min-width:38px}
+  /* Analyse (1.0.29): Filter oben fest im Sheet, darunter die Tage */
+  table.matrix th.anath{vertical-align:middle;text-align:left}
+  /* 1.0.30: hochkant steht „Analyse ›“ oben in der Kopfzeile (#anaTop); der Link in der Ecke nur im Querformat (Kopfzeile dort ausgeblendet) */
+  th.anath .tog{display:none}
+  .topr{display:flex;align-items:center;gap:12px}
+  #anaTop{color:var(--accent);border-color:var(--accent-soft);background:var(--accent-soft)}
+  /* Fokus (1.0.30): oben im Training, eingeklappt eine Zeile */
+  .card.fokus{padding:10px 14px}
+  .fokush{display:flex;align-items:center;gap:8px;width:100%;text-align:left;min-height:28px}
+  .fokush .fl{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2);font-weight:700}
+  .fokush .chev{margin-left:auto;color:var(--ink3);font-weight:700}
+  .fokustx{white-space:pre-line;font-size:14px;line-height:1.45;margin-top:6px;overflow-wrap:anywhere}
+  .fokustx.sm{font-size:13px;color:var(--ink2);margin-top:2px}
+  .fokusalt{display:flex;flex-direction:column;gap:8px;margin-top:8px;border-top:1px solid var(--line);padding-top:8px}
+  .fokusalt .nd{font-size:12px;font-weight:600;color:var(--ink2);display:block}
+  #fokusTx{margin-top:8px;min-height:96px}
+  /* Fragen und Überlegungen (1.0.30): Karte im Plan */
+  #fuCard .item.fu .t small{display:block}
+  #fuCard .fulast{color:var(--ink2);overflow-wrap:anywhere}
+  .anaf{position:sticky;top:-14px;z-index:2;background:var(--surface);margin:0 -16px;padding:6px 16px 8px;display:flex;flex-direction:column;gap:8px;border-bottom:1px solid var(--line)}
+  .anaf input[type=search]{width:100%;border:1px solid var(--line);border-radius:10px;padding:9px 11px;background:var(--surface);font-size:14px}
+  .anaf .chips{gap:6px}
+  select.anasel{width:auto;max-width:100%;padding:4px 10px;border-radius:999px;font-size:12.5px;font-weight:600;color:var(--ink2)}
+  select.anasel.on{background:var(--accent-soft);color:var(--accent);border-color:var(--accent-soft)}
+  .anal{display:flex;flex-direction:column}
+  .anad{border-top:1px solid var(--line);padding:12px 0;display:flex;flex-direction:column;gap:7px;min-width:0}
+  .anad:first-child{border-top:0;padding-top:4px}
+  .anah{display:flex;align-items:center;gap:8px;flex-wrap:wrap;width:100%;min-height:32px;text-align:left}
+  .anah .dd{font-weight:800;font-size:15px;min-width:76px}
+  .anah .chev{margin-left:auto;color:var(--ink3);font-size:18px;font-weight:700}
+  .anasy{overflow-x:auto}
+  .anasy table{border-collapse:collapse;font-size:12px}
+  .anasy th{font-weight:600;color:var(--ink3);font-size:11px;text-align:center;padding:0 4px 3px;white-space:nowrap;vertical-align:bottom;line-height:1.2}
+  .anasy td{padding:2px 4px;text-align:center}
+  .anasy th:first-child,.anasy td:first-child{text-align:left;padding-left:0}
+  .anasy td:first-child{color:var(--ink2);font-weight:600;white-space:nowrap;padding-right:8px}
+  .anasy tr.hl td:first-child{color:var(--ink);font-weight:800}
+  .anasy .sy{min-width:26px;font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:600;padding:2px 4px;border-radius:6px;display:inline-block;background:var(--surface2);color:var(--ink2)}
+  .anasy .tf{min-width:24px;height:22px;font-size:12px}
+  .anasy .same{opacity:.45}
+  .anasy .up{box-shadow:inset 0 0 0 1.5px var(--ink2)}
+  .anaq{font-size:12px;color:var(--ink3)}
+  .anas{display:flex;flex-direction:column;gap:2px}
+  .anas .sh{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:13px}
+  .anaex{list-style:none;margin:2px 0 0;padding:0;display:flex;flex-direction:column}
+  .anaex li{padding:4px 6px;margin:0 -6px;border-radius:8px;display:flex;flex-direction:column;gap:2px}
+  .anaex li.hit{background:var(--accent-soft)}
+  .anaex .en{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;font-size:14px}
+  .anaex .en b{font-weight:700}
+  .anaex .pos{font-size:12px;color:var(--ink3);font-weight:600;white-space:nowrap}
+  .anaex li.skip .en b{color:var(--ink3);text-decoration:line-through}
+  .badge.neu{background:var(--accent-soft);color:var(--accent)}
+  .badge.prob{background:var(--g4);color:#fff}
+  .ananote{display:block;font-size:13px;color:var(--ink2);padding-left:9px;border-left:2px solid var(--line);margin-left:2px;overflow-wrap:anywhere}
+  .anaj{display:flex;flex-direction:column;gap:3px;font-size:12.5px;color:var(--ink2)}
+  .anaj div{display:flex;gap:6px;align-items:baseline;flex-wrap:wrap;min-width:0;overflow-wrap:anywhere}
+  mark.anam{background:var(--hit);color:var(--hit-ink);border-radius:3px;padding:0 1px}
+  .anaempty{padding:20px 0;text-align:center;color:var(--ink2);font-size:14px;display:flex;flex-direction:column;gap:8px;align-items:center}
   :root[data-theme="dark"] .warn{background:#3A2320;color:#F2C9C3}
   @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .warn{background:#3A2320;color:#F2C9C3}}
   /* unsichtbar vergrößerte Trefferflächen, sichtbare Größe bleibt */
@@ -537,7 +600,7 @@
   <div class="proto" id="kanalBanner" hidden></div>
   <header class="top">
     <div><h1 id="title">Heute</h1><div class="sub" id="subtitle"></div></div>
-    <button class="menu" id="mehr">Mehr</button>
+    <div class="topr"><button class="chip sm" id="anaTop" hidden>Analyse ›</button><button class="menu" id="mehr">Mehr</button></div>
   </header>
   <button class="updrow" id="updRow" hidden><span>Neue Version verfügbar</span><span class="go">Laden</span></button>
   <main id="main"></main>
@@ -557,7 +620,7 @@
 // /test/ (lokal, app/test/) oder ?kanal=test
 const KANAL = (window.MFLOG_KANAL) || (/\/(mf-)?test\//.test(location.pathname) || /[?&]kanal=test\b/.test(location.search) ? 'test' : 'app');
 const TEST = KANAL==='test';
-const APP_VERSION='1.0.25';
+const APP_VERSION='1.0.32';
 const STORE_KEY = TEST?'mflog-test-v1':'mflog-v1';
 const APP_NAME = TEST?'MF-Log Test':'MF-Log';
 document.title = APP_NAME;
@@ -606,6 +669,38 @@ if(NATIVE)window.MFNativeCb=function(token,json){
 // Angaben der Hülle aus info() für „Mehr“ ({version, flavor, android}); null = keine Brücke oder keine gültige Antwort
 let HUELLE=null;
 function initNative(){if(!NATIVE)return;nativeCall('info').then(r=>{HUELLE=r.ok&&r.data&&typeof r.data==='object'?r.data:null})}
+// ---------- Handyzeit (1.0.32, Wunsch 27.12.2026, docs/HUELLE.md Stufe HB) ----------
+// Bildschirmzeit je Tag: scr = Stunden, scrN = davon nachts (22 bis 6 Uhr), scrFrom = 'handy' (Hülle) oder 'hand'. Ein Tag geht von 6 bis 6 Uhr.
+// Fehlend bleibt leer, nie 0; von Hand Gesetztes überschreibt die Hülle nie. Ohne Hülle nur Eingabe von Hand.
+let HANDY=null; // null = Hülle kann es nicht oder noch nicht gefragt, sonst true/false = Zugriff erlaubt
+const handyKann=()=>nativeHas('usage');
+function handyLesen(){
+  if(!handyKann())return;
+  nativeCall('usage','granted',null,null).then(r=>{
+    const frei=r.ok&&r.data?!!r.data.granted:null, neu=frei!==HANDY; HANDY=frei;
+    if(frei!==true){if(neu)handyZeigen();return}
+    nativeMitRueckruf('usage',['read',JSON.stringify({from:iso(addD(today,-7)),to:iso(today)})],'handy',a=>{if((a.ok&&handyUebernehmen(a.data))||neu)handyZeigen()})})}
+function handyUebernehmen(liste){
+  let neu=false; const zahl=v=>typeof v==='number'&&isFinite(v)&&v>=0&&v<=25;
+  (Array.isArray(liste)?liste:[]).forEach(t=>{
+    if(!t||!/^\d{4}-\d{2}-\d{2}$/.test(t.d)||t.d>iso(today)||!zahl(t.h)||!zahl(t.hNacht))return;
+    const x=ensureDay(t.d); if(x.scrFrom==='hand')return;
+    if(x.scr!==t.h||x.scrN!==t.hNacht||x.scrFrom!=='handy'){x.scr=t.h;x.scrN=t.hNacht;x.scrFrom='handy';neu=true}});
+  if(neu)save();
+  return neu}
+// Neu zeichnen nur dort, wo der Wert steht, und nie, während ein Feld offen ist
+function handyZeigen(){const a=document.activeElement;if((S.tab==='heute'||S.tab==='kal')&&!(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)))render();if(document.querySelector('#sheetbg.open #hzMehr'))mehrSheet()}
+function handyErlauben(){nativeCall('usage','request',null,null).then(r=>{if(!r.ok)toast('Einstellung lässt sich nicht öffnen')})}
+const handyTxt=x=>x.scr==null?'–':fmtN(x.scr)+' h'+(x.scrN?`, davon nachts ${fmtN(x.scrN)} h`:'');
+function handyZeile(y){
+  const erl=handyKann()&&HANDY===false;
+  const info=y.scrFrom==='handy'?`<span class="hint">vom Handy${y.scrN?', nachts '+fmtN(y.scrN)+' h':''}</span>`:erl?'<button class="tog" id="hzErl">vom Handy übernehmen</button>':y.scrFrom==='hand'&&HANDY?'<button class="tog" id="hzAuto">wieder vom Handy</button>':'';
+  return `<div class="row between" id="hzRow"><div class="lbl">Handy gestern</div><div class="step"><button id="hz-" aria-label="Handyzeit weniger">−</button><span id="hzv">${y.scr==null?'offen':fmtN(y.scr)+' h'}</span><button id="hz+" aria-label="Handyzeit mehr">+</button></div>${info}</div>`}
+function handyBind(y){
+  const g=(id,fn)=>{const b=document.getElementById(id);if(b)b.onclick=fn}, setze=v=>{y.scr=v;y.scrN=null;y.scrFrom='hand';render()};
+  // von Hand in halben Stunden; der erste Tipp auf „offen“ ergibt 3 h
+  g('hz-',()=>setze(y.scr==null?3:Math.max(0,Math.ceil(y.scr*2)/2-.5))); g('hz+',()=>setze(y.scr==null?3:Math.min(24,Math.floor(y.scr*2)/2+.5)));
+  g('hzErl',handyErlauben); g('hzAuto',()=>{y.scrFrom=null;handyLesen()})}
 const huelleVersion=()=>HUELLE&&HUELLE.version!=null&&String(HUELLE.version).trim()?'Version '+String(HUELLE.version).trim():'Version unbekannt';
 
 // ---------- Stammdaten (beide Kanäle) und Beispieldaten (nur Testkanal) ----------
@@ -630,7 +725,8 @@ function symLabel(s,list){const dup=list&&list.filter(o=>o.name===s.name).length
 function newSymId(){let n=(S.symSeq||symList().length)+1;while(symById('s'+n))n++;S.symSeq=n;return 's'+n}
 const CHIPS = ['Stress','Viel gesessen'];
 // v29: Aktivitäten des Tages als Chips in „Später am Tag“ (nie planbar); tagMore blendet abgeschaltete Kalenderzeilen für diese Sitzung ein
-const TAG_AKT = ['Buero','HalbBuero','Kochen']; let tagMore=false;
+// Kochen und halber Bürotag entfallen seit 1.0.32 (Entscheidung 27.12.2026); alte Einträge bleiben lesbar, deshalb stehen sie weiter in TYPES
+const TAG_AKT = ['Buero']; let tagMore=false;
 const TYPES = {K:{l:'Korrektiv',rec:0},I:{l:'Intensiv',rec:48},Pause:{l:'Pause'},Tennis:{l:'Tennis',rec:48},Laufen:{l:'Laufen',rec:24},Kochen:{l:'Kochen lang'},Buero:{l:'Bürotag',fix:480},HalbBuero:{l:'Halber Bürotag',fix:240}};
 // Prinzip-Tags sind Stammdaten; die Prinzip-Cue-Texte liefert der Nutzer (Testkanal: Beispieltexte). Laufender Stand in S.prinzip.
 const PRINZIP_TAGS=['Atmung','Knie-Vorschub','Becken-Aufrichtung','Fußposition','Brustkorb-Rotation'];
@@ -675,7 +771,8 @@ const POS=[[1,'Rückenlage','supine'],[2,'Hooklying',''],[3,'Seitlage','side lyi
   [8,'Kniestand beidbeinig','tall kneeling'],[9,'Halber Kniestand','half kneeling; Modifikatoren: hinteres Knie erhöht, front side open, back side open'],
   [10,'Stand','standing, beidbeinig'],[11,'Ausfallschritt','split stance; Tiefe/Stagger als Modifikator, vom breiten Stagger bis zum tiefen 90/90-Boden'],
   [12,'Einbeinstand','single-leg; Marsch/Knieheben'],
-  [13,'Dynamisch','integrated: Bewegungen, die durch mehrere Positionen/Phasen laufen (Gehen, Rolling/Get-up, Squat über volle Range, Step-up, Skips, Sprünge, Richtungswechsel)']];
+  [13,'Dynamisch','integrated: Bewegungen, die durch mehrere Positionen/Phasen laufen (Gehen, Rolling/Get-up, Squat über volle Range, Step-up, Skips, Sprünge, Richtungswechsel)'],
+  [14,'Sitz','seated: aufrecht sitzend, auf Stuhl, Hocker oder Boden']]; // 1.0.31, Wunsch 27.12.2026; angehängt, damit gespeicherte Nummern gleich bleiben
 const posOf=n=>POS.find(x=>x[0]===n)||null;
 const posName=n=>{const x=posOf(n);return x?x[0]+' '+x[1]:''};
 const posOpts=(sel,leer)=>`<option value="">${leer}</option>`+POS.map(([n,l])=>`<option value="${n}"${sel===n?' selected':''}>${n} ${esc(l)}</option>`).join('');
@@ -702,6 +799,11 @@ function testList(){
   const gi=t=>{const i=TEST_GRUPPEN.indexOf(t.g);return i<0?TEST_GRUPPEN.length:i};
   return [...TESTS.filter(t=>!del.includes(t.n)),...eig].sort((a,b)=>gi(a)-gi(b));
 }
+// Beschreibung und Video eines Tests (beide optional, auch für eingebaute Tests)
+const testInfoOf=n=>(S&&S.testInfo&&S.testInfo[n])||{};
+function setTestInfo(n,f,v){S.testInfo=S.testInfo&&typeof S.testInfo==='object'?S.testInfo:{};const o=Object.assign({},S.testInfo[n]);
+  if(String(v||'').trim())o[f]=f==='video'?String(v).trim():String(v);else delete o[f];
+  if(o.text||o.video)S.testInfo[n]=o;else delete S.testInfo[n]}
 const testInAssess=t=>{const m=S&&S.testAssess;return !!t&&(m&&typeof m==='object'&&Object.prototype.hasOwnProperty.call(m,t.n)?!!m[t.n]:!!t.a)};
 // Beispiel-Messwerte (Testkanal) nur für eingebaute Tests, die nicht gelöscht sind
 const testVals=n=>S&&Array.isArray(S.testDeleted)&&S.testDeleted.includes(n)?[]:(TESTVALS[n]||[]);
@@ -738,8 +840,7 @@ function seedDays(){
         else { if(tfs[idx]>=6){abw.push(b.name+' weggelassen (Tagesform '+tfs[idx]+')')} else done.push({type:'I',block:b.id,dur:35,rating:3}); }
       });
       if(planned.includes('Tennis')) done.push({type:'Tennis',dur:90,int:'hart'});
-      if(['Mo','Di','Mi','Do','Fr'].includes(w)) done.push({type: idx%5===2?'HalbBuero':'Buero'});
-      if(idx%6===3) done.push({type:'Kochen',dur:120,int:'mittel'});
+      if(['Mo','Di','Mi','Do','Fr'].includes(w)) { if(idx%5!==2) done.push({type:'Buero'}); }
       if(tfs[idx]>=6) chips.push('Stress'); if(idx%4===1) chips.push('Viel gesessen');
       if(idx===24) abw.push('+ Kniestand (Testphase)');
     }
@@ -747,14 +848,18 @@ function seedDays(){
     const sy = t==null?{}:{s1:Math.max(0,t-2),s2:Math.max(0,t-3),s3:Math.max(0,t-2+(idx%3===0?1:0)),s4:Math.max(0,t-4),s5:Math.max(0,t-3)};
     // Abendwerte an vier Tagen: idx 17 deutlich höher, idx 21 und 25 wie morgens, idx 23 ein Symptom +1
     // „später am Tag“ an den meisten Trainingstagen der letzten zwei Wochen; ein deutlicher Ausreißer am Tag 17
-    const later=t!=null&&i>0&&(idx===17||(idx>=13&&done.some(a=>['K','I'].includes(a.type))&&idx%5!==4));
-    const syA = idx===17?Object.assign({},sy,{s1:sy.s1+3,s4:sy.s4+2}):later?Object.assign({},sy,idx%3===2?{s3:sy.s3+1}:idx%4===1?{s1:sy.s1+1}:{}):{};
-    days[k]={tf:t,tfA:(idx===17?8:null),sleep:sl[idx],sq:(sl[idx]==null?null:sl[idx]>=7?'gut':sl[idx]>=6?'mittel':'schlecht'),sy,syA,extra:[],chips,note:(idx===17?'unruhig geschlafen':''),planned,done,abw,notes:[],tests:[]};
-    if(Object.keys(syA).length)days[k].eveningDone=true;
+    const lat=t!=null&&i>0&&(idx===17||(idx>=13&&done.some(a=>['K','I'].includes(a.type))&&idx%5!==4));
+    const syA = idx===17?Object.assign({},sy,{s1:sy.s1+3,s4:sy.s4+2}):lat?Object.assign({},sy,idx%3===2?{s3:sy.s3+1}:idx%4===1?{s1:sy.s1+1}:{}):{};
+    // 1.0.29: „Später am Tag“ als Eintrag um 20 Uhr (Tag 17 mit Tagesform 8)
+    const t20=new Date(d);t20.setHours(20,0,0,0);
+    const later=Object.keys(syA).length?[{t:t20.getTime(),tf:idx===17?8:null,sy:syA}]:[];
+    days[k]={tf:t,sleep:sl[idx],sq:(sl[idx]==null?null:sl[idx]>=7?'gut':sl[idx]>=6?'mittel':'schlecht'),sy,later,extra:[],chips,note:(idx===17?'unruhig geschlafen':''),planned,done,abw,notes:[],tests:[]};
   }
   // Assessment vor 10 Tagen mit drei Tests, damit die Tests-Tabelle eine gemessene Spalte zeigt
   days[iso(addD(today,-10))].tests=[{n:'Gestrecktes Beinheben (SLR)',l:65,r:70},{n:'Hüftaußenrotation',l:40,r:45},{n:'Kniebeuge',l:'5 cm',r:'–'}];
-  const tk=iso(today); days[tk].planned=[...(P().raster[wd(today)]||[])]; days[tk].done=[]; days[tk].abw=[]; days[tk].chips=[]; days[tk].sy={}; days[tk].syA={}; days[tk].extra=[];
+  const tk=iso(today); days[tk].planned=[...(P().raster[wd(today)]||[])]; days[tk].done=[]; days[tk].abw=[]; days[tk].chips=[]; days[tk].sy={}; days[tk].later=[]; days[tk].extra=[];
+  // zwei Einträge „Später am Tag“ am jüngsten Tag mit Eintrag: 11:30 wie morgens, dann der Eintrag um 20 Uhr
+  for(let i=1;i<=27;i++){const day=days[iso(addD(today,-i))];if(!day||!day.later.length)continue;const t1=addD(today,-i);t1.setHours(11,30,0,0);day.later.unshift({t:t1.getTime(),tf:null,sy:Object.assign({},day.sy)});break}
   seedEx(days);
   // Kniestand (Testphase) außerplanmäßig in zwei vergangenen LWS-/Hüfte-Einheiten mit Folgetagswerten
   const e4r=[1,1];
@@ -830,12 +935,24 @@ function hydrate(obj){
   // Eigene Tests ohne Namen oder mit dem Namen eines vorhandenen Tests fallen weg; fehlende Angaben bekommen den Standard.
   S.testDeleted=Array.isArray(S.testDeleted)?S.testDeleted.filter(n=>typeof n==='string'):[];
   if(!S.testAssess||typeof S.testAssess!=='object'||Array.isArray(S.testAssess))S.testAssess={};
+  // 1.0.26: Beschreibung und Video-Link je Test (S.testInfo[Name] = {text, video}); unbrauchbare Einträge fallen weg
+  {const ti=S.testInfo&&typeof S.testInfo==='object'&&!Array.isArray(S.testInfo)?S.testInfo:{};S.testInfo={};
+   Object.entries(ti).forEach(([n,o])=>{if(!o||typeof o!=='object')return;const x={};if(typeof o.text==='string'&&o.text.trim())x.text=o.text;if(typeof o.video==='string'&&o.video.trim())x.video=o.video.trim();if(x.text||x.video)S.testInfo[n]=x})}
   {const da=new Set(TESTS.filter(t=>!S.testDeleted.includes(t.n)).map(t=>testKey(t.n)));
    S.customTests=(Array.isArray(S.customTests)?S.customTests:[]).filter(t=>{if(!t||typeof t!=='object'||typeof t.n!=='string'||!t.n.trim()||da.has(testKey(t.n)))return false;
      da.add(testKey(t.n));if(typeof t.u!=='string')t.u='';if(!TEST_GRUPPEN.includes(t.g))t.g='Eigene';t.single=!!t.single;t.a=!!t.a;return true})}
+  // 1.0.30: Fokus (S.fokus=[{d,t,text}], neuester zuletzt) und Fragen und Überlegungen (S.fragen=[{id,d,t,n:[{d,t}],done}]); unbrauchbare Einträge fallen weg
+  S.fokus=(Array.isArray(S.fokus)?S.fokus:[]).filter(f=>f&&typeof f.d==='string'&&typeof f.text==='string').map(f=>({d:f.d,t:typeof f.t==='number'?f.t:null,text:f.text})).sort((a,b)=>a.d.localeCompare(b.d));
+  S.fragen=(Array.isArray(S.fragen)?S.fragen:[]).filter(x=>x&&typeof x.t==='string'&&x.t.trim()&&typeof x.d==='string').map(x=>({id:typeof x.id==='string'&&x.id?x.id:fuNeueId(),d:x.d,t:x.t,n:(Array.isArray(x.n)?x.n:[]).filter(n=>n&&typeof n.t==='string'&&typeof n.d==='string').map(n=>({d:n.d,t:n.t})),done:typeof x.done==='string'?x.done:null}));
+  if(typeof S.fokusDraft!=='string')S.fokusDraft=null; S.fokusEdit=false;
   // leere Symptomliste ist erlaubt (alle gelöscht); nur ein fehlender Eintrag wird neu belegt
   if(!Array.isArray(S.symptoms))S.symptoms=SYM_SEED.map(s=>Object.assign({},s));
-  Object.values(S.days).forEach(dd=>{if(!dd.sy||Array.isArray(dd.sy))dd.sy={};if(!dd.syA||Array.isArray(dd.syA))dd.syA={};if(!Array.isArray(dd.extra))dd.extra=[];['done','abw','notes','tests','chips','planned'].forEach(f=>{if(!Array.isArray(dd[f]))dd[f]=[]});dd.done.forEach(a=>(a.ex||[]).forEach(migR))});
+  Object.values(S.days).forEach(dd=>{if(!dd.sy||Array.isArray(dd.sy))dd.sy={};
+    // 1.0.29: „Später am Tag“ als Liste; ältere Stände (tfA, syA) werden ein Eintrag ohne Uhrzeit (keine Abwärtskompatibilität nötig, Entscheidung 11.10.2026)
+    if(!Array.isArray(dd.later)){dd.later=[];const sa=dd.syA&&typeof dd.syA==='object'&&!Array.isArray(dd.syA)?dd.syA:{};if(Object.keys(sa).length||typeof dd.tfA==='number')dd.later.push({t:null,tf:typeof dd.tfA==='number'?dd.tfA:null,sy:Object.assign({},sa)})}
+    dd.later=dd.later.filter(e=>e&&typeof e==='object').map(e=>({t:typeof e.t==='number'?e.t:null,tf:typeof e.tf==='number'?e.tf:null,sy:e.sy&&typeof e.sy==='object'&&!Array.isArray(e.sy)?e.sy:{}})).sort((a,b)=>(a.t??0)-(b.t??0));
+    delete dd.tfA;delete dd.syA;delete dd.eveningDone;if(dd.laterDraft!=null&&(typeof dd.laterDraft!=='object'||Array.isArray(dd.laterDraft)))delete dd.laterDraft;
+    if(!Array.isArray(dd.extra))dd.extra=[];['done','abw','notes','tests','chips','planned'].forEach(f=>{if(!Array.isArray(dd[f]))dd[f]=[]});dd.done.forEach(a=>(a.ex||[]).forEach(migR))});
   if(S.session&&Array.isArray(S.session.items))S.session.items.forEach(migR); if(S.session&&S.sessShow==null)S.sessShow=S.tab==='training';
   // gelöschte Beispielübungen (Testkanal), eigene Übungen, Bearbeitungen, Cues, Dosis, Prinzip-Cues
   const del=Array.isArray(S.exDeleted)?S.exDeleted:[]; for(let i=EX.length-1;i>=0;i--)if(del.includes(EX[i].id))EX.splice(i,1);
@@ -856,7 +973,10 @@ function freshState(){
     exNotes:TEST?{e4:[{d:iso(addD(today,-3)),t:'Verdacht: danach Knie außen r schlechter. Nochmal gezielt mit Retest prüfen.'}]}:{},
     rettung:RETT_SEED(),
     // Test-Katalog (1.0.24): eigene Tests, gelöschte eingebaute Tests, „im Assessment“ abweichend vom Standard
-    customTests:[],testDeleted:[],testAssess:{}};
+    customTests:[],testDeleted:[],testAssess:{},
+    // 1.0.30: Fokus und Fragen und Überlegungen; im Testkanal neutrale Beispiele
+    fokus:TEST?[{d:iso(addD(today,-9)),t:null,text:'Ruhig ausatmen, Schultern locker.'},{d:iso(addD(today,-2)),t:null,text:'Ruhig ausatmen, Schultern locker.\nGewicht gleichmäßig auf beide Füße.'}]:[],
+    fragen:TEST?[{id:'f1',d:iso(addD(today,-5)),t:'Warum zieht es beim Bücken im Knie?',n:[],done:null}]:[]};
   resetContent(); initPlan(); S.days=TEST?seedDays():{}; fixKalRows(); ensureDay(iso(today));
 }
 // Gespeicherter Stand, der sich nicht lesen lässt, wird nicht überschrieben, sondern unter STORE_KEY+'-defekt' gesichert
@@ -867,11 +987,17 @@ function load(){
   freshState();
 }
 // Kalenderzeilen ein-/ausblenden (Reihenfolge wie in der Matrix); fehlende Schlüssel = sichtbar
-const KROWS=[['plan','Geplant'],['done','Ausgeführt'],['tf','Tagesform'],['sym','Symptome'],['sleep','Schlaf'],['stress','Stress'],['sit','Sitzen'],['buero','Büro'],['kochen','Kochen']];
+const KROWS=[['plan','Geplant'],['done','Ausgeführt'],['tf','Tagesform'],['sym','Symptome'],['sleep','Schlaf'],['scr','Handy'],['stress','Stress'],['sit','Sitzen'],['buero','Büro']];
 function fixKalRows(){const r=S.kalRows&&typeof S.kalRows==='object'?S.kalRows:{};S.kalRows=Object.fromEntries(KROWS.map(([k])=>[k,r[k]!==false]));if(!Object.values(S.kalRows).some(Boolean))KROWS.forEach(([k])=>S.kalRows[k]=true)}
 let saveFehler=false;
 function save(){try{localStorage.setItem(STORE_KEY,JSON.stringify(S));saveFehler=false}catch(e){if(!saveFehler){saveFehler=true;setTimeout(()=>toast('Speichern fehlgeschlagen. Bitte unter Mehr exportieren.'),0)}}}
 const D = ()=>S.days[iso(today)];
+// „Später am Tag“ (1.0.29, Wunsch 11.10.2026): je Tag mehrere Einträge mit Uhrzeit, x.later=[{t,tf,sy}] (t = Zeitpunkt des Speicherns, ältere ohne: null).
+// Kalender und Tagesdetail zeigen den letzten Eintrag (Entscheidung 11.10.2026: der letzte, nicht der höchste); Tagesform = letzte gesetzte.
+const laterOf=x=>(x&&Array.isArray(x.later))?x.later:[];
+const laterLast=x=>{const l=laterOf(x);return l.length?l[l.length-1]:null};
+const laterTf=x=>{const l=laterOf(x);for(let i=l.length-1;i>=0;i--)if(l[i].tf!=null)return l[i].tf;return null};
+const laterZeit=e=>e&&e.t?hhmm(e.t):'–';
 const Y = ()=>ensureDay(iso(addD(today,-1)));
 const exById = id => EX.find(e=>e.id===id);
 const exStatus = e => S.exStatus[e.id]||e.status;
@@ -919,9 +1045,9 @@ sheet.addEventListener('touchmove',ev=>{if(!shDrag)return;const t=ev.touches[0];
 // Klick direkt nach dem Ziehen nicht auslösen
 sheet.addEventListener('click',ev=>{if(sheet._sup&&Date.now()-sheet._sup<300){ev.stopPropagation();ev.preventDefault()}},true);
 // Untersheet aus einem Bibliothek-Sheet (Plan, Tests): Abbruch über den Hintergrund führt dorthin zurück statt in die Bibliothek
-function backOrClose(){const b=sheet.dataset.back;if(b){delete sheet.dataset.back;openBibSheet(b,true)}else closeSheet()}
+function backOrClose(){const b=sheet.dataset.back;if(b){delete sheet.dataset.back;if(b==='ana')anaSheet(ANA.end,true);else openBibSheet(b,true)}else closeSheet()}
 function confirmSheet(msg,onYes,yesLabel,body){openSheet(`<h3>${msg}</h3>${body||''}<div class="row"><button class="btn primary" id="cy">${yesLabel||'Ja'}</button><button class="btn ghost" id="cn">Abbrechen</button></div>`);document.getElementById('cy').onclick=()=>{closeSheet();onYes()};document.getElementById('cn').onclick=backOrClose}
-function ensureDay(k){if(!S.days[k]){const d=new Date(k+'T12:00:00');S.days[k]={tf:null,tfA:null,sleep:null,sq:null,sy:{},syA:{},extra:[],chips:[],note:'',planned:stripKochen(P().raster[wd(d)]),done:[],abw:[],notes:[],tests:[]}}return S.days[k]}
+function ensureDay(k){if(!S.days[k]){const d=new Date(k+'T12:00:00');S.days[k]={tf:null,sleep:null,sq:null,sy:{},later:[],extra:[],chips:[],note:'',planned:stripKochen(P().raster[wd(d)]),done:[],abw:[],notes:[],tests:[]}}return S.days[k]}
 // Konzept-Hinweise hinter „?“ (Zustand nur für diese Sitzung)
 const QH={};
 const qBtn=id=>`<button class="qbtn" data-qh="${id}" aria-expanded="${!!QH[id]}" aria-label="Erklärung ${QH[id]?'ausblenden':'einblenden'}">?</button>`;
@@ -937,6 +1063,7 @@ const main=document.getElementById('main');
 function setTab(t){if(t!=='training')stopTimer();if(t!=='training'&&S.session&&S.sessShow){parkSession();if(S.session.date===iso(today))S.trOpen=S.session.block}S.tab=t;document.querySelectorAll('nav.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));save();render()}
 document.querySelectorAll('nav.tabs button').forEach(b=>b.addEventListener('click',()=>setTab(b.dataset.tab)));
 document.getElementById('mehr').addEventListener('click',()=>mehrSheet());
+document.getElementById('anaTop').addEventListener('click',()=>anaSheet(null));
 // Höhe der Tab-Leiste für die feste Fußleiste der laufenden Einheit (#sessbar sitzt direkt darüber)
 function setTabH(){const b=document.querySelector('nav.tabs .bar');if(b)document.documentElement.style.setProperty('--tabh',b.offsetHeight+'px')}
 window.addEventListener('resize',setTabH);
@@ -954,6 +1081,7 @@ function render(){
   vidCheck(); const vk=vidKeep();
   ({heute:rHeute,training:rTraining,bib:rBib,kal:rKal})[S.tab]();
   vidPlace(vk); vidThumbs(); notesFit(); cueInputBind(); wakeSync();
+  const at=document.getElementById('anaTop'); if(at)at.hidden=S.tab!=='kal';
   save();
 }
 // Notizlisten (Karte und Training): Liste endet nach der NOTE_MAX-ten Notiz (Zeilen können umbrechen, darum gemessen, mit Bruchteilen
@@ -975,8 +1103,8 @@ function rHeute(){
   const sc=symScore(d.sy); const scC=sc==null?'':clsSy(Math.round(sc));
   const scTile=`<span class="sy sytile ${scC}"${scC?'':' style="background:var(--surface2)"'}>${fmtN(sc)}</span>`;
   const tk=iso(today);
-  // v29: Bürotag, halber Bürotag, Kochen als Chips „Tag“ in „Später am Tag“ (Eintrag in d.done ohne Block); abgeschaltete Kalenderzeilen erst über „weitere ▸“
-  const R=S.kalRows||{}; const hidT=t=>(R.buero===false&&(t==='Buero'||t==='HalbBuero'))||(R.kochen===false&&t==='Kochen');
+  // v29: Bürotag als Chip „Tag“ in „Später am Tag“ (Eintrag in d.done ohne Block); abgeschaltete Kalenderzeilen erst über „weitere ▸“
+  const R=S.kalRows||{}; const hidT=t=>R.buero===false&&t==='Buero';
   const tagOn=t=>d.done.some(a=>!a.block&&a.type===t);
   const tagVis=TAG_AKT.filter(t=>tagMore||tagOn(t)||!hidT(t));
   const tagLbl=TAG_AKT.filter(tagOn).map(t=>TYPES[t].l);
@@ -990,32 +1118,46 @@ function rHeute(){
       <div class="row between"><div class="lbl">Schlaf</div>
         <div class="step"><button id="sl-">−</button><span id="slv">${slShow==null?'offen':slShow.toLocaleString('de-DE')+' h'}</span><button id="sl+">+</button></div>
         <div class="chips">${['gut','mittel','schlecht'].map(q=>`<button class="chip sm ${sqShow===q?'on':''}" data-sq="${q}">${q}</button>`).join('')}</div></div>
+      ${handyZeile(y)}
       <div><div class="row between"><div class="row" style="gap:8px"><div class="lbl">Symptome</div><button class="tog" id="symManage">verwalten</button></div><button class="chip sm" id="wieGestern">wie gestern übernehmen</button></div>
         <div class="stack" style="margin-top:8px">${symRows(d).map(s=>`<div class="symrow"><div class="lbl">${esc(symName(s))}</div><div class="scale" data-sy="${s.id}">${[...Array(11).keys()].map(v=>`<button class="${syVal(d,s.id)===v?'on '+(v===0?'c0':clsSy(v)):''}" data-v="${v}">${v}</button>`).join('')}</div></div>`).join('')||'<div class="hint">Noch kein Symptom. Deine festen Symptome legst du unter „verwalten“ an.</div>'}</div>
         <div class="chips" style="margin-top:8px"><button class="chip sm" id="symMore">+ weiteres Symptom heute</button></div>
         <div class="hint" style="margin-top:6px">0 kein Schmerz · 3 tolerierbar · 5 sehr beunruhigend · 7 sehr intensiv · 10 unvorstellbar</div></div>
-      ${y.eveningDone?'':`<div class="row between"><div class="lbl">Gestern</div><div class="chips">${CHIPS.map(c=>`<button class="chip sm ${y.chips.includes(c)?'on':''}" data-ychip="${c}">${c}</button>`).join('')}</div></div>
+      ${laterOf(y).length?'':`<div class="row between"><div class="lbl">Gestern</div><div class="chips">${CHIPS.map(c=>`<button class="chip sm ${y.chips.includes(c)?'on':''}" data-ychip="${c}">${c}</button>`).join('')}</div></div>
       <div class="hint" style="margin-top:-4px">Stress und Sitzen gelten für den Vortag. Für heute in „Später am Tag“.</div>`}
       <button class="btn primary wide" id="saveCheck">Speichern</button>
     </div>
   </section>`;
-  // „Später am Tag“ offen ab 17 Uhr, mit eigenem Wert oder sobald heute eine Einheit fertig ist
-  const abendFull=hour>=17||d.tfA!=null||d.done.some(a=>a.ex&&!a.open)||S.laterOpen===iso(today)||!!d.eveningDone;
-  // Symptome später am Tag: solange kein eigener Wert gesetzt ist, steht der Morgenwert blass (ghost) vorgewählt
-  const syA=d.syA||{}; const scA=symScore(syA); const scAC=scA==null?'':clsSy(Math.round(scA));
-  const symAbend=symRows(d).map(s=>{const a=syA[s.id],m=syVal(d,s.id),cur=a!=null?a:m,gh=a==null&&m!=null;return `<div class="symrow"><div class="lbl">${esc(symName(s))}</div><div class="scale" data-sya="${s.id}">${[...Array(11).keys()].map(v=>`<button class="${cur===v?'on '+(v===0?'c0':clsSy(v))+(gh?' ghost':''):''}" data-v="${v}">${v}</button>`).join('')}</div></div>`}).join('');
-  // nach dem Speichern eingeklappt wie der Check-in; „ändern“ setzt S.laterOpen
-  const abendDone=abendFull&&!!d.eveningDone&&S.laterOpen!==iso(today);
-  const abendHtml=abendDone?`<section class="card" id="abendCard"><h2>Später am Tag <span class="badge">erfasst</span></h2>
-    <div class="row between" id="abRow" style="cursor:pointer;flex-wrap:nowrap"><div class="row" style="gap:6px"><span class="hint">Form</span><span class="tf ${cls(d.tfA)}">${d.tfA??'–'}</span><span class="hint">Sympt.</span><span class="sy sytile ${scAC}"${scAC?'':' style="background:var(--surface2)"'}>${fmtN(scA)}</span>${d.chips.length||tagLbl.length?`<span style="font-size:13px;font-weight:600">${[d.chips.map(esc).join(', '),tagLbl.join(', ')].filter(Boolean).join(' · ')}</span>`:''}</div><button class="tog" id="abEdit" style="font-size:13px">ändern</button></div></section>`
-  :abendFull?`<section class="card" id="abendCard"><h2>Später am Tag <span class="badge">optional</span></h2><div class="row between"><div class="lbl">Tagesform jetzt</div><span class="tf ${cls(d.tfA)}">${d.tfA==null?'–':d.tfA}</span></div><div style="margin-top:8px">${scale(d.tfA).replace('class="scale"','class="scale" id="abend"')}</div>
+  // „Später am Tag“ (1.0.29): mehrere Einträge mit Uhrzeit (d.later). Bearbeitet wird ein Entwurf d.laterDraft={i,tf,sy} (i = Index eines
+  // vorhandenen Eintrags, null = neuer Eintrag); „Speichern“ übernimmt ihn mit der Uhrzeit des Speicherns. Offen ab 17 Uhr, mit Entwurf oder sobald
+  // heute eine Einheit fertig ist; gibt es Einträge, zeigt die Karte sie zugeklappt, bis „ändern“ oder „+ nochmal erfassen“ (S.laterOpen = Datum).
+  const L=laterOf(d); const abEdit=S.laterOpen===iso(today);
+  const dr=d.laterDraft&&typeof d.laterDraft==='object'?d.laterDraft:null;
+  const abendFull=abEdit||(!L.length&&(hour>=17||!!dr||d.done.some(a=>a.ex&&!a.open)));
+  const cur=dr||{i:null,tf:null,sy:{}}; const curSy=cur.sy||{};
+  const editI=cur.i!=null&&L[cur.i]?cur.i:null;
+  // Vorbelegung (blass): neuer Eintrag = letzter Eintrag des Tages, sonst die Morgenwerte; beim Ändern stehen die Werte des Eintrags im Entwurf
+  const abBase=id=>editI!=null?undefined:(L.length?L[L.length-1].sy[id]:syVal(d,id));
+  const syNow=Object.assign({},...symRows(d).map(s=>{const v=curSy[s.id]??abBase(s.id);return v==null?{}:{[s.id]:v}}));
+  // „Score jetzt“ erst, wenn im Entwurf etwas gesetzt ist (wie bisher); berechnet mit den Vorbelegungen, so wie „Speichern“ sie übernimmt
+  const scA=editI!=null||Object.keys(curSy).length?symScore(syNow):null;
+  const symAbend=symRows(d).map(s=>{const a=curSy[s.id],m=abBase(s.id),v=a!=null?a:m,gh=a==null&&m!=null;return `<div class="symrow"><div class="lbl">${esc(symName(s))}</div><div class="scale" data-sya="${s.id}">${[...Array(11).keys()].map(n=>`<button class="${v===n?'on '+(n===0?'c0':clsSy(n))+(gh?' ghost':''):''}" data-v="${n}">${n}</button>`).join('')}</div></div>`}).join('');
+  const syTileA=v=>{const c=v==null?'':clsSy(Math.round(v));return `<span class="sy sytile ${c}"${c?'':' style="background:var(--surface2)"'}>${fmtN(v)}</span>`};
+  const tagTxt=[d.chips.map(esc).join(', '),tagLbl.join(', ')].filter(Boolean).join(' · ');
+  const abTitle=editI!=null?`<span class="badge">Eintrag ${laterZeit(L[editI])}</span>`:L.length?'<span class="badge">neuer Eintrag</span>':'<span class="badge">optional</span>';
+  const abendHtml=L.length&&!abEdit?`<section class="card" id="abendCard"><h2>Später am Tag <span class="badge">erfasst</span></h2>
+    <div class="stack" style="gap:6px">${L.map((e,i)=>`<div class="row between abrow"${i===L.length-1?' id="abRow"':''} data-li="${i}" style="cursor:pointer;flex-wrap:nowrap"><div class="row" style="gap:6px"><span class="abt">${laterZeit(e)}</span><span class="hint">Form</span><span class="tf ${cls(e.tf)}">${e.tf??'–'}</span><span class="hint">Sympt.</span>${syTileA(symScore(e.sy))}</div><button class="tog"${i===L.length-1?' id="abEdit"':''} style="font-size:13px">ändern</button></div>`).join('')}</div>
+    ${tagTxt?`<div class="hint" id="abTag" style="margin-top:6px">Heute: ${tagTxt}</div>`:''}
+    <button class="tog" id="abNew" style="margin-top:8px;font-size:13px">+ nochmal erfassen</button></section>`
+  :abendFull?`<section class="card" id="abendCard"><h2>Später am Tag ${abTitle}</h2><div class="row between"><div class="lbl">Tagesform jetzt</div><span class="tf ${cls(cur.tf)}">${cur.tf==null?'–':cur.tf}</span></div><div style="margin-top:8px">${scale(cur.tf).replace('class="scale"','class="scale" id="abend"')}</div>
     <div style="margin-top:10px"><div class="row between"><div class="lbl">Symptome jetzt</div><button class="chip sm" id="wieMorgen">wie heute Morgen</button></div>
       <div class="stack" style="margin-top:8px">${symAbend||'<div class="hint">Kein aktives Symptom.</div>'}</div>
-      ${scA!=null?`<div class="row" style="margin-top:8px;gap:6px"><span class="hint">Score jetzt</span><span class="sy sytile ${scAC}"${scAC?'':' style="background:var(--surface2)"'}>${fmtN(scA)}</span></div>`:''}</div>
+      ${scA!=null?`<div class="row" style="margin-top:8px;gap:6px"><span class="hint">Score jetzt</span>${syTileA(scA)}</div>`:''}</div>
     <div class="row between" style="margin-top:10px"><div class="lbl">Heute</div><div class="chips">${CHIPS.map(c=>`<button class="chip sm ${d.chips.includes(c)?'on':''}" data-chip="${c}">${c}</button>`).join('')}</div></div>
     <div class="row between" style="margin-top:8px;align-items:flex-start"><div class="lbl" style="padding-top:5px">Tag</div><div class="chips" id="tagChips" style="justify-content:flex-end">${tagVis.map(t=>`<button class="chip sm ${tagOn(t)?'on':''}" data-tag="${t}" aria-pressed="${tagOn(t)}">${TYPES[t].l}</button>`).join('')}${tagVis.length<TAG_AKT.length?'<button class="chip sm" id="tagMore">weitere ▸</button>':''}</div></div>
-    <div class="hint" style="margin-top:6px">Eigener Wert für später am Tag, der Morgen bleibt der Kalenderwert. Stress und Sitzen für heute.</div>
-    <button class="btn primary wide" style="margin-top:10px" id="saveAbend">Speichern</button></section>`:`<section class="card" id="abendCard"><div class="row between"><h2 style="margin:0">Später am Tag <span class="badge">optional</span></h2><button class="tog" id="abendNow" style="font-size:13px">jetzt zeigen</button></div></section>`;
+    <div class="hint" style="margin-top:6px">${L.length&&editI==null?'Neuer Eintrag, vorbelegt mit dem letzten. ':''}Eigener Wert für später am Tag, der Morgen bleibt der Kalenderwert. Stress und Sitzen für heute.</div>
+    <button class="btn primary wide" style="margin-top:10px" id="saveAbend">Speichern</button>
+    ${L.length?`<div class="row between" style="margin-top:8px">${editI!=null?'<button class="tog" id="abDel" style="font-size:13px">Eintrag löschen</button>':'<span></span>'}<button class="tog" id="abCancel" style="font-size:13px">abbrechen</button></div>`:''}</section>`:`<section class="card" id="abendCard"><div class="row between"><h2 style="margin:0">Später am Tag <span class="badge">optional</span></h2><button class="tog" id="abendNow" style="font-size:13px">jetzt zeigen</button></div></section>`;
   // echter Kanal beim Start: Hinweis, wo Plan und Übungen angelegt werden (verschwindet mit dem ersten Block)
   const startHtml=P().blocks.length?'':`<section class="card" id="startHint"><div class="hint">Noch kein Plan. Blöcke legst du unter Bibliothek → Plan an.${EX.length?'':' Übungen legst du in der Bibliothek mit „+ Neue Übung“ an.'}</div><button class="tog" id="toPlan" style="margin-top:8px;font-size:13px">Zum Plan ›</button></section>`;
   // Backup-Hinweis: ein Tipp exportiert direkt
@@ -1038,6 +1180,7 @@ function rHeute(){
     document.getElementById('sl+').onclick=()=>{d.sleep=Math.min(14,(slShow??7)+0.5);if(d.sq==null)d.sq=sqShow;render()};
     document.querySelectorAll('[data-sq]').forEach(b=>b.onclick=()=>{d.sq=b.dataset.sq;render()});
     document.querySelectorAll('[data-sy]').forEach(sc=>sc.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sySet(d,sc.dataset.sy,+b.dataset.v);render()}));
+    handyBind(y);
     document.getElementById('symMore').onclick=symAddSheet;
     document.getElementById('symManage').onclick=()=>symManageSheet();
     document.getElementById('wieGestern').onclick=()=>{
@@ -1050,20 +1193,31 @@ function rHeute(){
     document.getElementById('saveCheck').onclick=()=>{if(d.tf==null){toast('Tagesform fehlt noch');return}if(d.sleep==null)d.sleep=slShow;if(d.sq==null)d.sq=sqShow;d.checkedIn=true;S.checkinOpen=false;render();toast('Check-in gespeichert');window.scrollTo({top:0,behavior:'smooth'})};
   }
   document.querySelectorAll('[data-chip]').forEach(b=>b.onclick=()=>{const c=b.dataset.chip;d.chips=d.chips.includes(c)?d.chips.filter(x=>x!==c):[...d.chips,c];render()});
-  const ab=document.getElementById('abend'); if(ab)ab.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;d.tfA=+b.dataset.v;render()});
+  // „Später am Tag“: Entwurf anlegen (neu oder Kopie eines Eintrags), Tipps schreiben in den Entwurf
+  const abDraft=()=>{if(!d.laterDraft||typeof d.laterDraft!=='object')d.laterDraft={i:null,tf:null,sy:{}};if(!d.laterDraft.sy)d.laterDraft.sy={};return d.laterDraft};
+  const ab=document.getElementById('abend'); if(ab)ab.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;abDraft().tf=+b.dataset.v;render()});
   const an=document.getElementById('abendNow'); if(an)an.onclick=()=>{S.laterOpen=iso(today);render();const ac=document.getElementById('abendCard');if(ac)ac.scrollIntoView({block:'nearest'})};
-  document.querySelectorAll('[data-sya]').forEach(sc=>sc.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(!d.syA)d.syA={};d.syA[sc.dataset.sya]=+b.dataset.v;render()}));
-  const wm=document.getElementById('wieMorgen'); if(wm)wm.onclick=()=>{if(!d.syA)d.syA={};symRows(d).forEach(s=>{const v=syVal(d,s.id);if(v!=null)d.syA[s.id]=v});toast('Symptome wie heute Morgen');render()};
-  const sa=document.getElementById('saveAbend'); if(sa)sa.onclick=()=>{if(!d.syA)d.syA={};symRows(d).forEach(s=>{const v=syVal(d,s.id);if(d.syA[s.id]==null&&v!=null)d.syA[s.id]=v});d.eveningDone=true;S.laterOpen=false;save();render();toast('Später am Tag gespeichert');
-    // die Seite wird kürzer; die zugeklappte Zeile soll im Bild bleiben (unter der festen Kopfzeile)
-    const ac=document.getElementById('abendCard');if(ac){const r=ac.getBoundingClientRect(),h=document.querySelector('.top').offsetHeight;if(r.top<h||r.bottom>innerHeight)window.scrollTo({top:Math.max(0,scrollY+r.top-h-8),behavior:'smooth'})}};
-  const abr=document.getElementById('abRow'); if(abr)abr.onclick=()=>{S.laterOpen=iso(today);render()};
+  document.querySelectorAll('[data-sya]').forEach(sc=>sc.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;abDraft().sy[sc.dataset.sya]=+b.dataset.v;render()}));
+  const wm=document.getElementById('wieMorgen'); if(wm)wm.onclick=()=>{const c=abDraft();symRows(d).forEach(s=>{const v=syVal(d,s.id);if(v!=null)c.sy[s.id]=v});toast('Symptome wie heute Morgen');render()};
+  const abZeigen=()=>{const ac=document.getElementById('abendCard');if(ac){const r=ac.getBoundingClientRect(),h=document.querySelector('.top').offsetHeight;if(r.top<h||r.bottom>innerHeight)window.scrollTo({top:Math.max(0,scrollY+r.top-h-8),behavior:'smooth'})}};
+  const sa=document.getElementById('saveAbend'); if(sa)sa.onclick=()=>{const c=abDraft();const sy=Object.assign({},c.sy);
+    symRows(d).forEach(s=>{if(sy[s.id]==null){const v=abBase(s.id);if(v!=null)sy[s.id]=v}});
+    if(!Array.isArray(d.later))d.later=[];
+    if(editI!=null){d.later[editI].tf=c.tf;d.later[editI].sy=sy}else d.later.push({t:Date.now(),tf:c.tf,sy});
+    delete d.laterDraft;S.laterOpen=false;save();render();toast('Später am Tag gespeichert');
+    // die Seite wird kürzer; die zugeklappte Karte soll im Bild bleiben (unter der festen Kopfzeile)
+    abZeigen()};
+  // zugeklappt: Tipp auf eine Zeile ändert diesen Eintrag; „+ nochmal erfassen“ beginnt einen neuen (vorbelegt mit dem letzten)
+  document.querySelectorAll('#abendCard [data-li]').forEach(r=>r.onclick=()=>{const i=+r.dataset.li,e=L[i];if(!e)return;d.laterDraft={i,tf:e.tf,sy:Object.assign({},e.sy)};S.laterOpen=iso(today);render()});
+  const abn=document.getElementById('abNew'); if(abn)abn.onclick=()=>{d.laterDraft={i:null,tf:null,sy:{}};S.laterOpen=iso(today);render()};
+  const abc=document.getElementById('abCancel'); if(abc)abc.onclick=()=>{delete d.laterDraft;S.laterOpen=false;render();abZeigen()};
+  const abd=document.getElementById('abDel'); if(abd)abd.onclick=()=>{const i=editI;const e=L[i];if(!e)return;confirmSheet(`Eintrag von ${laterZeit(e)} löschen?`,()=>{d.later.splice(i,1);delete d.laterDraft;S.laterOpen=false;save();render();toast('Eintrag gelöscht')},'Löschen')};
   document.querySelectorAll('[data-ycont]').forEach(b=>b.onclick=()=>{startSession(b.dataset.ycont,iso(addD(today,-1)));setTab('training')});
-  // Tag-Chips: Tipp schaltet für heute ein oder aus; Bürotag und halber Bürotag schließen sich aus
+  // Tag-Chips: Tipp schaltet für heute ein oder aus
   document.querySelectorAll('[data-tag]').forEach(b=>b.onclick=()=>{const t=b.dataset.tag;const on=tagOn(t);
-    const weg=a=>!a.block&&(a.type===t||(!on&&t!=='Kochen'&&(a.type==='Buero'||a.type==='HalbBuero')));
+    const weg=a=>!a.block&&(a.type===t||(!on&&a.type==='HalbBuero'));
     for(let i=d.done.length-1;i>=0;i--)if(weg(d.done[i]))d.done.splice(i,1);
-    if(!on)d.done.push(t==='Kochen'?{type:'Kochen',dur:120,int:'mittel'}:{type:t});render()});
+    if(!on)d.done.push({type:t});render()});
   const tm=document.getElementById('tagMore'); if(tm)tm.onclick=()=>{tagMore=true;render()};
   document.getElementById('openRett').onclick=()=>rettSheet();
   const tp=document.getElementById('toPlan'); if(tp)tp.onclick=()=>{setTab('bib');openBibSheet('plan')};
@@ -1197,9 +1351,10 @@ function rTraining(){
     const rest=P().blocks.filter(b=>!rowIds.includes(b.id));
     // geparkte Einheit eines anderen Tages (Nachtrag): eigene Zeile über „Heute dran“, sonst wäre sie im Training nicht erreichbar
     const runOther=s&&s.date!==tk?`<section class="card" id="trRun"><h2>Nachtrag <span class="badge">${dfmt(s.date)}</span></h2><div class="trlist"><div class="trrow"><div class="trsport"><div class="t"><b>${esc(s.label)}</b><span class="trst">${esc((a=>a?runState(a,s.date):'läuft')((S.days[s.date]||{done:[]}).done[findEntry(s.date,s.block)]))}</span></div><button class="btn primary" id="runGo" style="padding:7px 12px;font-size:13px">Weitermachen</button></div></div></div></section>`:'';
-    main.innerHTML=`${runOther}<section class="card" id="trToday"><h2>Heute dran</h2><div class="trlist">${todayRows||`<div class="hint">${!P().blocks.length?'Noch kein Plan. Blöcke legst du unter Bibliothek → Plan an. Ohne Plan: unten „Freies Training“.':d.planned.includes('Pause')?'Heute ist Pause geplant.':'Heute nichts geplant.'}</div>`}</div></section>
+    main.innerHTML=`${fokusHtml()}${runOther}<section class="card" id="trToday"><h2>Heute dran</h2><div class="trlist">${todayRows||`<div class="hint">${!P().blocks.length?'Noch kein Plan. Blöcke legst du unter Bibliothek → Plan an. Ohne Plan: unten „Freies Training“.':d.planned.includes('Pause')?'Heute ist Pause geplant.':'Heute nichts geplant.'}</div>`}</div></section>
     <section class="card" id="trMore"><h2>Weitere</h2><div class="trlist">${rest.map(b=>blockRow(b.id,true)).join('')}${PLAN_ACTS.filter(t=>!d.planned.includes(t)).map(t=>sportRow(t,false)).join('')}${rowIds.includes('F')?'':`<div class="trrow" data-free="1"><div class="trsport"><div class="t"><b>Freies Training</b><span class="trst">ohne Block</span></div><button class="btn ghost" data-go="F" style="padding:7px 12px;font-size:13px">Leer starten</button></div></div>`}</div></section>
     ${S.trainingHintSeen?'':`<section class="card" id="trHint"><div class="row between" style="flex-wrap:nowrap;margin-bottom:10px"><h2 style="margin:0">Was passiert danach</h2><button class="tog hx" id="trHintX" aria-label="Hinweis ausblenden">✕</button></div><div class="hint">Pro Block und Tag gibt es genau eine Einheit. Sie speichert sich selbst; du kannst jederzeit die Seite verlassen und über „Weitermachen“ zurückkehren. „Fertig“ schließt sie ab, nicht abgehakte Übungen gelten dann als weggelassen. Ein offener Block gilt am Tagesende als unvollständig.</div></section>`}`;
+    fokusBind();
     const hx=document.getElementById('trHintX'); if(hx)hx.onclick=()=>{S.trainingHintSeen=true;render()};
     document.querySelectorAll('[data-trtog]').forEach(b=>b.onclick=()=>{const k=b.dataset.trtog;S.trOpen=S.trOpen===k?null:k;render()});
     // Starten/Weitermachen: eine andere laufende Einheit bleibt offen gespeichert (keine Rückfrage), startSession übernimmt
@@ -1250,8 +1405,10 @@ function rTraining(){
   const done=s.items.filter(i=>i.r).length, total=s.items.filter(i=>!i.skip).length, todo=s.items.filter(exTodo).length;
   main.innerHTML=`<section class="card" id="sesshead"><div class="row between" style="flex-wrap:nowrap"><div style="min-width:0"><b>${esc(s.label)}</b>${s.date!==iso(today)?` <span class="badge">Nachtrag ${dfmt(s.date)}</span>`:''}${s.snapshot!=null?' <span class="badge">fortgesetzt</span>':''}<div class="hint" style="display:flex;align-items:center;gap:8px">${done} von ${total} gemacht · ${durStr(sessMin(s))}${qBtn('haken')}</div></div><button class="btn ghost" id="addEx">+ Übung</button></div>${qHint('haken','Haken = gemacht. „!“ = Problem bei der Ausführung oder Schmerz, schreib kurz dazu, was war. Wirkung misst du mit „Test davor“, die Reaktion später am Tag und am Folgetag zeigt der Kalender.','margin-top:8px')}
     <div class="row" style="margin-top:4px;justify-content:flex-end"><button class="tog danger" id="abort">Verwerfen</button></div></section>
+  ${fokusHtml()}
   <section class="card"><div class="list" id="exlist">${rows}</div></section>
   <div id="sessbar"><button class="btn primary" id="fin">${todo?`Fertig · ${todo} offen`:'Fertig'}</button></div>`;
+  fokusBind();
   const list=document.getElementById('exlist');
   // Wischen: links = überspringen, rechts = doch machen
   let sw=null;
@@ -1883,16 +2040,16 @@ function rBib(){
     return `<div class="nrow exsec"><div class="exsec-h nhead"><span class="ftl">Notizen${all.length>NOTE_MAX?' · '+all.length:''}</span>${op?'':notePlus('bib:'+e.id)}</div>`
       +(op?noteInput('bib:'+e.id,dn?dn.t:'','Beobachtung, Verdacht, Entscheidung'):'')+(all.length?noteListHtml(all,'bib:'+e.id):'')+`</div>`};
   // „Soll verbessern“: Tests der Übung mit Ziel und letztem Wert, oben auf der Karte; „ändern“ öffnet die Auswahl wie im Plan
-  const zielSec=e=>{const ts=exTests(e.id);
+  const zielSec=e=>{const ts=exTests(e.id),pi=primIdx(ts);
     return `<div class="exsec ziel"><div class="exsec-h"><span>Soll verbessern</span><button class="tog" data-exziel="${e.id}">${ts.length?'ändern':'wählen'}</button></div>`
-      +(ts.length?ts.map((t,i)=>{const pr=i===0&&ts.length>1?' <span class="badge">primär</span>':'';
+      +(ts.length?nachGrp(ts).map(({t,i})=>{const pr=pi.has(i)&&ts.length>1?' <span class="badge">primär</span>':'';
         if(!SEITE_FOLGT.includes(t.side)){const z=zielOf(t);return `<div class="zrow"><b>${esc(goalName(t))}</b>${pr}<div class="zw">${z?nw('Ziel '+goalVal(z.test,z.target))+' · ':''}${nw(goalLast(t))}</div></div>`}
         // Seite folgt der Ausführung bzw. beide: je ermittelter Seite eine Zeile mit Ziel und zuletzt
         const ps=planSides(e.id),ss=intentSides(t,ps);
         return `<div class="zrow"><b>${esc(goalName(t))}</b>${pr}${t.side!=='b'?` <span class="zps">(${planSideLbl(ps)})</span>`:''}`
           +ss.map(x=>{const k={test:t.test,side:x},z=zielOf(k);return `<div class="zw">${x==='l'?'links':'rechts'}: ${z?nw('Ziel '+goalVal(z.test,z.target))+' · ':''}${nw(goalLast(k))}</div>`}).join('')+`</div>`}).join(''):'<div class="zleer">Noch nichts gewählt.</div>')+`</div>`};
   // zugeklappt: Ziel-Kästchen unter dem Namen (aufgeklappt zeigt der Abschnitt die Einzelheiten, nichts doppelt)
-  const zielChips=e=>{const ts=exTests(e.id);return ts.length&&S.openEx!==e.id?`<span class="zchips"><span class="zl">soll verbessern</span>${ts.map(t=>`<span class="zchip">${esc(goalName(t))}</span>`).join('')}</span>`:''};
+  const zielChips=e=>{const ts=exTests(e.id);return ts.length&&S.openEx!==e.id?`<span class="zchips"><span class="zl">soll verbessern</span>${nachGrp(ts).map(({t})=>`<span class="zchip">${esc(goalName(t))}</span>`).join('')}</span>`:''};
   // leere Bibliothek (echter Kanal beim Start): nur Hinweis und „+ Neue Übung“, ohne Suche und Filter
   const leer=!EX.length;
   main.innerHTML=nav+inb+(leer?'':`<input type="text" id="q" placeholder="Suchen, auch Spitznamen"><div class="chips">${[['alle','Alle'],['K','Korrektiv'],['I','Intensiv'],['test','Testphase'],['geparkt','Geparkt']].map(([k,l])=>`<button class="chip sm ${f===k?'on':''}" data-f="${k}">${l}</button>`).join('')}<select class="chip sm posf${fp!=null?' on':''}" id="posF" aria-label="Position">${posOpts(fp,'Position: alle')}<option value="0"${fp===0?' selected':''}>ohne Position</option></select></div>`)+`
@@ -1948,6 +2105,7 @@ function rBib(){
 }
 // Plan, Tests und Verlauf als Vollbild-Sheet; keep=true behält die Scrollposition beim Neuzeichnen
 function openBibSheet(kind,keep){
+  if(!keep)FU_NEU=false;
   const p=P(); const cur=p.versions[p.versions.length-1];
   const re=()=>{render();openBibSheet(kind,true)};
   const T={plan:'Plan',tests:'Tests',verlauf:'Verlauf'}[kind];
@@ -1955,6 +2113,7 @@ function openBibSheet(kind,keep){
   if(kind==='plan'){
     const block=b=>`<section class="card"><div class="row between" style="margin-bottom:8px"><button class="blockhead" data-bedit="${b.id}">${esc(b.name)}<span class="pen">ändern</span></button><span class="act ${b.type}">${TYPES[b.type].l}</span></div><div class="list" data-sortblock="${b.id}">${b.items.map(([id,,sd])=>{const e=exById(id);return `<div class="item sortrow">${b.items.length>1?DRAGH:''}<div class="t"><b>${esc(e.name)}${exStatus(e)==='testphase'?' <span class="badge test">Testphase</span>':''}</b><small><button class="dchip" data-pdose="${b.id}:${id}">${doseStr(e.d)}</button>${sideLbl(sd)||(e.side==='getrennt'?' · L/R':'')}</small><button class="goalline${exTests(id).length?'':' none'}" data-extests="${id}">${exTestsLine(e,sd)}</button></div><button class="chip sm" data-swap="${b.id}:${id}">tauschen</button><button class="chip sm" data-rm="${b.id}:${id}">−</button></div>`}).join('')||'<div class="hint">leer</div>'}</div><button class="btn ghost wide" style="margin-top:8px" data-add="${b.id}">+ Übung in Block</button></section>`;
     html=`<section class="card"><div class="row between"><div><h2 style="margin:0">Plan v${cur.v} · seit ${dfmt(cur.from)} · ${daysBetween(cur.from,iso(today))} Tage</h2><small class="hint">${(s=>s.sess?`${s.full} von ${s.sess} Einheit${s.sess===1?'':'en'} vollständig`:'noch keine Einheit')(stats([...Array(Math.max(daysBetween(cur.from,iso(today)),1)).keys()].map(i=>addD(new Date(cur.from+'T12:00:00'),i))))}</small></div><button class="chip sm" id="toVerlauf">Verlauf ›</button></div><div class="lbl" style="margin-top:8px">Ziele</div><div class="list">${P().ziele.map(z=>`<button class="item goal" data-goal="${z.id}"><span class="t">${goalHtml(z)}</span><span class="go">›</span></button>`).join('')||'<div class="hint">Noch kein Ziel.</div>'}</div><button class="btn ghost wide" style="margin-top:6px" id="goalAdd">+ Ziel</button></section>
+    ${fuHtml()}
     <section class="card" id="rasterCard"><div class="row between" style="margin-bottom:10px;flex-wrap:nowrap"><h2 style="margin:0">Wochenraster</h2>${qBtn('raster')}</div><div class="raster">${['Mo','Di','Mi','Do','Fr','Sa','So'].map(w=>`<div class="d ${wd(today)===w?'today':''}" data-w="${w}">${w}${(p.raster[w]||[]).map(t=>{const bb=blockById(t);return bb?`<span class="bsw ${bb.type}" title="${esc(bb.name)}">${esc(shortN(bb.name))}</span>`:`<span class="sw ${t}" title="${TYPES[t]?TYPES[t].l:t}"></span>`}).join('')||'<span class="sw" style="background:transparent"></span>'}</div>`).join('')}</div>
     <div class="legend" style="margin-top:8px"><span><i style="background:var(--k)"></i>Korrektiv</span><span><i style="background:var(--i)"></i>Intensiv</span><span><i style="background:var(--tennis)"></i>Tennis</span><span><i style="background:var(--laufen)"></i>Laufen</span><span><i style="background:var(--pause)"></i>Pause</span></div>
     ${qHint('raster','Tipp auf einen Tag ändert das Raster ab heute. Erscheint im Verlauf, erzeugt aber keine neue Version. Einzelne Tage planst du im Kalender über die Zeile Geplant.','margin-top:6px')}</section>
@@ -1993,7 +2152,7 @@ function openBibSheet(kind,keep){
     const keinTest=cols.length===1&&!TL.some(t=>cols[0].val(t.n));
     // Testname in der Tabelle: Tipp öffnet den Test („im Assessment“, „Test löschen“)
     html=`${keinTest?`<div class="hint" id="testsEmpty">${TL.length?'Noch keine Messung. „Assessment starten“ misst die Tests mit „im Assessment“ nacheinander, „Einzeltest“ einen einzelnen.':'Kein Test vorhanden. „+ Test“ legt einen an.'}</div>`:''}<div class="row between"><div class="hint">Tabelle wie in der Trainer-Vorlage. Spalten = Messdaten, L / R. Tipp auf einen Test: im Assessment, löschen.</div><div class="row" style="gap:8px"><button class="btn primary" id="assess">Assessment starten</button><button class="btn ghost" id="einzel">Einzeltest</button><button class="chip sm" id="testNew">+ Test</button></div></div>
-    ${groups.map(g=>`<section class="card"><h2>${g==='Table'?'Table Tests (Grad)':g==='Bewegung'?'Bewegungstests (cm)':'Eigene Tests'}</h2><div class="matrix-wrap"><table class="matrix tests"><thead><tr><th>Test</th>${cols.map(c=>`<th colspan="2">${c.lbl}${pvAt(c)}</th>`).join('')}</tr></thead><tbody>${TL.filter(t=>t.g===g).map(t=>`<tr><td><button class="tname" data-tinfo="${TL.indexOf(t)}">${esc(t.n)}</button><br><span class="hint">${esc(t.u)}</span></td>${cols.map(c=>{const v=c.val(t.n);return v?`<td>${esc(v.l)}</td><td>${esc(v.r)}</td>`:`<td>${c.miss}</td><td>${c.miss}</td>`}).join('')}</tr>`).join('')}</tbody></table></div>${rtBlock(g)}</section>`).join('')}`;
+    ${groups.map(g=>`<section class="card"><h2>${g==='Table'?'Table Tests (Grad)':g==='Bewegung'?'Bewegungstests':'Eigene Tests'}</h2><div class="matrix-wrap"><table class="matrix tests"><thead><tr><th>Test</th>${cols.map(c=>`<th colspan="2">${c.lbl}${pvAt(c)}</th>`).join('')}</tr></thead><tbody>${TL.filter(t=>t.g===g).map(t=>`<tr><td><button class="tname" data-tinfo="${TL.indexOf(t)}">${esc(t.n)}</button><br><span class="hint">${esc(t.u)}</span></td>${cols.map(c=>{const v=c.val(t.n);return v?`<td>${esc(v.l)}</td><td>${esc(v.r)}</td>`:`<td>${c.miss}</td><td>${c.miss}</td>`}).join('')}</tr>`).join('')}</tbody></table></div>${rtBlock(g)}</section>`).join('')}`;
   }
   const y=keep?(BIBY[kind]||0):0;
   openSheet(`<div class="daynav bshead"><h3>${T}</h3><button class="xbtn" id="bsX" aria-label="Schließen">✕</button></div>${html}`,true);
@@ -2004,6 +2163,13 @@ function openBibSheet(kind,keep){
     document.getElementById('toVerlauf').onclick=()=>openBibSheet('verlauf');
     document.querySelectorAll('#sheet [data-bedit]').forEach(b=>b.onclick=()=>sub(()=>blockSheet(b.dataset.bedit,re)));
     document.getElementById('newBlock').onclick=()=>sub(()=>newBlockSheet(re));
+    // Fragen und Überlegungen: „+“ öffnet das Feld (nie von selbst), ✓ oder Eingabetaste speichert; Tipp auf einen Eintrag öffnet ihn
+    const fp=document.getElementById('fuPlus'); if(fp)fp.onclick=()=>{FU_NEU=true;openBibSheet('plan',true);const i=document.getElementById('fuTx');if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length)}};
+    const fuOk=()=>{const i=document.getElementById('fuTx');const v=(i&&i.value||'').trim();FU_NEU=false;S.fuDraft='';if(v){if(!Array.isArray(S.fragen))S.fragen=[];S.fragen.push({id:fuNeueId(),d:iso(today),t:v,n:[],done:null});save();toast('Gespeichert')}openBibSheet('plan',true)};
+    const fo=document.getElementById('fuOk'); if(fo)fo.onclick=fuOk;
+    const ft=document.getElementById('fuTx'); if(ft){ft.addEventListener('input',()=>{S.fuDraft=ft.value;save()});ft.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();fuOk()}})}
+    document.querySelectorAll('#sheet [data-fu]').forEach(b=>b.onclick=()=>sub(()=>frageSheet(b.dataset.fu,re)));
+    const fe=document.getElementById('fuErlT'); if(fe)fe.onclick=()=>{S.fuErl=!S.fuErl;openBibSheet('plan',true)};
     // Ziele ändern und neu anlegen, Absicht der Übung (soll verbessern) bearbeiten; Abbruch führt ins Plan-Sheet zurück
     document.querySelectorAll('#sheet [data-goal]').forEach(b=>b.onclick=()=>sub(()=>goalSheet(P().ziele.find(z=>z.id===b.dataset.goal),re)));
     document.getElementById('goalAdd').onclick=()=>sub(()=>goalSheet(null,re));
@@ -2079,7 +2245,7 @@ function symScore(sy){const src=sy||{};const v=symList().map(s=>src[s.id]).filte
 const fmtN=n=>n==null?'–':(Math.round(n*10)/10).toLocaleString('de-DE');
 // künftige Tage: Wert aus dem Raster, außer der Tag wurde einzeln geplant (plannedManual)
 function stripKochen(pl){return (pl||[]).filter(t=>t!=='Kochen')}
-function dayOf(d){const k=iso(d);const x=S.days[k];if(x){if(k<=iso(today))return x;return Object.assign({},x,{planned:x.plannedManual?x.planned:stripKochen(P().raster[wd(d)]),future:true})}return {tf:null,tfA:null,sleep:null,sq:null,sy:{},syA:{},extra:[],chips:[],note:'',planned:stripKochen(P().raster[wd(d)]),done:[],abw:[],notes:[],tests:[],future:true}}
+function dayOf(d){const k=iso(d);const x=S.days[k];if(x){if(k<=iso(today))return x;return Object.assign({},x,{planned:x.plannedManual?x.planned:stripKochen(P().raster[wd(d)]),future:true})}return {tf:null,sleep:null,sq:null,sy:{},later:[],extra:[],chips:[],note:'',planned:stripKochen(P().raster[wd(d)]),done:[],abw:[],notes:[],tests:[],future:true}}
 function stats(days){
   const w=days.map(d=>dayOf(d)).filter(x=>!x.future);
   const vals=a=>a.filter(x=>x!=null); const avg=a=>{const v=vals(a);return v.length?v.reduce((p,c)=>p+c,0)/v.length:null};
@@ -2090,7 +2256,7 @@ function stats(days){
   let streak=0,best=0;trainDays.forEach(t=>{streak=t?streak+1:0;best=Math.max(best,streak)});
   const perSym=symsIn(days).map(s=>{const v=vals(w.map(x=>syVal(x,s.id)));return {s:symName(s),avg:avg(v),max:v.length?Math.max(...v):null,bad:v.filter(x=>x>=5).length}}).sort((a,b)=>(b.avg??-1)-(a.avg??-1));
   const fills=days.filter(d=>iso(d)<=iso(today)).flatMap(d=>{const k=iso(d);return dayOf(d).done.map(a=>{const f=sessFill(a,k);return f&&Object.assign({t:a.type},f)}).filter(Boolean)});
-  return {n:w.length,tf:avg(w.map(x=>x.tf)),sc:avg(w.map(x=>symScore(x.sy))),sleep:avg(w.map(x=>x.sleep)),badSleep:w.filter(x=>x.sq==='schlecht').length,cnt,gaps,best,pause:trainDays.filter(t=>!t).length,perSym,stress:w.filter(x=>x.chips.includes('Stress')).length,sit:w.filter(x=>x.chips.includes('Viel gesessen')).length,sess:fills.length,full:fills.filter(f=>f.full).length,part:t=>fills.some(f=>f.t===t&&!f.full)};
+  return {n:w.length,tf:avg(w.map(x=>x.tf)),sc:avg(w.map(x=>symScore(x.sy))),sleep:avg(w.map(x=>x.sleep)),scr:avg(w.map(x=>x.scr)),badSleep:w.filter(x=>x.sq==='schlecht').length,cnt,gaps,best,pause:trainDays.filter(t=>!t).length,perSym,stress:w.filter(x=>x.chips.includes('Stress')).length,sit:w.filter(x=>x.chips.includes('Viel gesessen')).length,sess:fills.length,full:fills.filter(f=>f.full).length,part:t=>fills.some(f=>f.t===t&&!f.full)};
 }
 function rKal(){
   const view=S.view||'woche'; const M=view==='monat';
@@ -2108,19 +2274,19 @@ function rKal(){
   const dot=on=>on?'<span class="dot"></span>':'';
   const R=S.kalRows;
   // [Zeilenschlüssel, Beschriftung, Zellinhalt, Planzeile]; Trennlinie dort, wo die Gruppe wechselt
-  const GRP={plan:1,done:1,tf:2,sym:2,sleep:3,stress:3,sit:3,buero:3,kochen:3};
+  const GRP={plan:1,done:1,tf:2,sym:2,sleep:3,scr:3,stress:3,sit:3,buero:3};
   const rowsDef=[
     ['plan','Geplant',x=>sw(x.planned,true),'plan'],
     ['done','Ausgeführt',(x,k)=>x.future?'':sw(x.done,false,k)],
-    ['tf','Tagesform',x=>x.future?'':`<span class="sy ${cls(x.tf)}">${x.tf??'·'}</span>${x.tfA!=null&&!M?`<span class="sy ${cls(x.tfA)}" style="opacity:.6;margin-left:2px">${x.tfA}</span>`:''}`],
+    ['tf','Tagesform',x=>x.future?'':`<span class="sy ${cls(x.tf)}">${x.tf??'·'}</span>${laterTf(x)!=null&&!M?`<span class="sy ${cls(laterTf(x))}" style="opacity:.6;margin-left:2px">${laterTf(x)}</span>`:''}`],
     // eingeklappt: Kurve statt Zahlen (fünfter Eintrag = eine Zelle über alle Tage, gezeichnet von drawSparks)
     ['sym',`<button class="tog" data-tog="sym">Symptome ${S.symOpen?'▾':'▸'}</button>`,x=>x.future?'':syCell(symScore(x.sy)),undefined,!S.symOpen],
     ...(S.symOpen?syms.map(s=>['sym',`<span class="sub">${esc(symLabel(s,syms))}</span>`,x=>{const v=syVal(x,s.id);return x.future||v==null||v===0?'<span class="hint">·</span>':`<span class="sy ${clsSy(v)}">${v}</span>`}]):[]),
     ['sleep','Schlaf',x=>x.sleep==null?'':M?`<span class="sy ${x.sleep>=7?'c0':x.sleep>=6?'c2':'c3'}">${x.sleep.toLocaleString('de-DE')}</span>`:`${x.sleep.toLocaleString('de-DE')}<span class="hint">${(x.sq||'').slice(0,1)}</span>`],
+    ['scr','Handy',x=>x.future||x.scr==null?'':M?`<span class="sy ${x.scr<=3?'c0':x.scr<=4.5?'c2':'c3'}">${fmtN(x.scr)}</span>`:fmtN(x.scr)],
     ['stress','Stress',x=>dot(x.chips.includes('Stress'))],
     ['sit','Sitzen',x=>dot(x.chips.includes('Viel gesessen'))],
-    ['buero','Büro',x=>x.done.some(a=>a.type==='Buero')?'<span class="sw Buero"></span>':x.done.some(a=>a.type==='HalbBuero')?'<span class="sw HalbBuero"></span>':''],
-    ['kochen','Kochen',x=>x.done.some(a=>a.type==='Kochen')?'<span class="sw Kochen"></span>':''],
+    ['buero','Büro',x=>x.done.some(a=>a.type==='Buero')?'<span class="sw Buero"></span>':x.done.some(a=>a.type==='HalbBuero')?'<span class="sw HalbBuero" title="halber Bürotag"></span>':''],
   ].filter(r=>R[r[0]]);
   const wb=d=>M&&d.getDay()===1?'wb':'';
   const fut=d=>iso(d)>iso(today)?'fut':'';
@@ -2139,12 +2305,13 @@ function rKal(){
       +(R.sym?`<b>Ø Symptom-Score</b><span><span class="sy ${clsSy(Math.round(s.sc))}">${fmtN(s.sc)}</span> <button class="tog" id="sumTog">${S.sumOpen?'Details ▾':'Details ▸'}</button></span>`:''));
     if(R.sym&&S.sumOpen)blk.push(`<div class="matrix-wrap" style="margin:8px 0"><table class="matrix"><thead><tr><th>Symptom</th><th>Ø</th><th>max</th><th>Tage ≥ 5</th></tr></thead><tbody>${s.perSym.map(p=>`<tr><td>${esc(p.s)}</td><td><span class="sy ${clsSy(Math.round(p.avg))}">${fmtN(p.avg)}</span></td><td>${p.max??'–'}</td><td>${p.bad}</td></tr>`).join('')||'<tr><td colspan="4">Keine Symptomwerte in diesen Tagen.</td></tr>'}</tbody></table></div><div class="hint">Score je Tag: schlimmstes Symptom voll, die übrigen mit halbem Durchschnitt obendrauf, max. 10.</div>`);
     if(R.sleep)kv('',`<b>Ø Schlaf</b><span>${fmtN(s.sleep)} h · ${s.badSleep}× schlecht</span>`);
+    if(R.scr&&s.scr!=null)kv('',`<b>Ø Handy</b><span>${fmtN(s.scr)} h je Tag</span>`);
     if(R.done)kv('',`<b>Training</b><span class="row" style="gap:6px"><span class="act K">K ×${s.cnt('K')}</span><span class="act I">I ×${s.cnt('I')}</span><span class="act Tennis">Tennis ×${s.cnt('Tennis')}</span><span class="act Laufen">Laufen ×${s.cnt('Laufen')}</span></span>
       <b>Plan vollständig</b><span>${s.sess?`${s.full} von ${s.sess} Einheit${s.sess===1?'':'en'}`:'–'}</span>
       <b>Abstand Intensiv</b><span>${s.gaps.length?s.gaps.map(g=>g+' Tage').join(', '):s.cnt('I')?'nur eine Einheit':'–'}</span>
       <b>Längste Serie</b><span>${s.best} Tag${s.best===1?'':'e'} Training hintereinander</span>
       <b>Trainingsfreie Tage</b><span>${s.pause} von ${s.n}</span>`);
-    kv('',(R.buero?`<b>Büro</b><span>${s.cnt('Buero')} ganze, ${s.cnt('HalbBuero')} halbe Tage</span>`:'')+(R.kochen?`<b>Kochen lang</b><span>${s.cnt('Kochen')}×</span>`:'')+(R.stress?`<b>Stress</b><span>${s.stress} Tage</span>`:'')+(R.sit?`<b>Sitzen</b><span>${s.sit} Tage</span>`:''));
+    kv('',(R.buero?`<b>Büro</b><span>${s.cnt('Buero')+s.cnt('HalbBuero')} Tage</span>`:'')+(R.stress?`<b>Stress</b><span>${s.stress} Tage</span>`:'')+(R.sit?`<b>Sitzen</b><span>${s.sit} Tage</span>`:''));
     sum=`<section class="card"><h2>Diese 7 Tage</h2>
     ${blk.join('\n    ')}
     ${wk>=0?'<button class="btn ghost wide" style="margin-top:10px" id="planNext">Nächste Woche planen</button>':''}</section>`;
@@ -2158,7 +2325,8 @@ function rKal(){
       ['sym','Sympt.',s=>`<span class="sy ${clsSy(Math.round(s.sc))}">${fmtN(s.sc)}</span>`],
       ['tf','Form',s=>`<span class="sy ${cls(Math.round(s.tf))}">${fmtN(s.tf)}</span>`],
       ['sleep','Schlaf',s=>fmtN(s.sleep)],
-      ['buero','Büro',s=>s.cnt('Buero')+(s.cnt('HalbBuero')?'+'+s.cnt('HalbBuero')+'h':'')],
+      ['scr','Handy',s=>fmtN(s.scr)],
+      ['buero','Büro',s=>s.cnt('Buero')+s.cnt('HalbBuero')],
       ['stress','Stress',s=>s.stress],
       ['sit','Sitzen',s=>s.sit],
     ].filter(c=>R[c[0]]);
@@ -2170,14 +2338,15 @@ function rKal(){
   const nVis=KROWS.filter(([k])=>R[k]).length;
   const rowsTog=`<button class="tog" id="rowsTog">Zeilen ${S.kalRowsOpen?'▾':'▸'}${!S.kalRowsOpen&&nVis<KROWS.length?` ${nVis}/${KROWS.length}`:''}</button>`;
   const PD=R.plan||R.done;
-  const leg=[PD&&'<span><i style="background:var(--k)"></i>Korrektiv</span><span><i style="background:var(--i)"></i>Intensiv</span><span><i style="background:var(--tennis)"></i>Tennis</span><span><i style="background:var(--laufen)"></i>Laufen</span><span><i style="background:var(--pause)"></i>Pause</span>',R.buero&&'<span><i style="background:var(--buero)"></i>Büro</span><span><i style="background:var(--hbuero)"></i>halber Büro</span>',R.kochen&&'<span><i style="background:var(--kochen)"></i>Kochen</span>',PD&&'<span><i class="sw K part"></i>unvollständig</span><span><i style="background:var(--accent);height:3px;width:12px;border-radius:0"></i>Plan geändert</span>',R.done&&'<span><i class="sw K xtra"></i>außerplanmäßig</span>',R.sym&&!S.symOpen&&'<span><svg width="16" height="8" aria-hidden="true" style="display:block"><line x1="0" x2="16" y1="4" y2="4" stroke="var(--ink3)" stroke-width="1" stroke-dasharray="3 3"/></svg>später am Tag</span>'].filter(Boolean).join('');
+  const leg=[PD&&'<span><i style="background:var(--k)"></i>Korrektiv</span><span><i style="background:var(--i)"></i>Intensiv</span><span><i style="background:var(--tennis)"></i>Tennis</span><span><i style="background:var(--laufen)"></i>Laufen</span><span><i style="background:var(--pause)"></i>Pause</span>',R.buero&&'<span><i style="background:var(--buero)"></i>Büro</span>',PD&&'<span><i class="sw K part"></i>unvollständig</span><span><i style="background:var(--accent);height:3px;width:12px;border-radius:0"></i>Plan geändert</span>',R.done&&'<span><i class="sw K xtra"></i>außerplanmäßig</span>',R.sym&&!S.symOpen&&'<span><svg width="16" height="8" aria-hidden="true" style="display:block"><line x1="0" x2="16" y1="4" y2="4" stroke="var(--ink3)" stroke-width="1" stroke-dasharray="3 3"/></svg>später am Tag</span>'].filter(Boolean).join('');
   main.innerHTML=`<div class="row between"><div class="row" style="gap:8px"><div class="seg"><button data-v="woche" class="${!M?'on':''}">Woche</button><button data-v="monat" class="${M?'on':''}">Monat</button></div>${rowsTog}</div><div class="row" style="gap:6px;margin-left:auto"><button class="chip sm" id="prev">‹</button><span class="hint">${range}</span><button class="chip sm" id="next">›</button></div></div>
   ${S.kalRowsOpen?`<div class="chips" id="rowChips"><button class="chip sm ${nVis===KROWS.length?'on':''}" data-row="*">Alle</button>${KROWS.map(([k,l])=>`<button class="chip sm ${R[k]?'on':''}" data-row="${k}">${l}</button>`).join('')}</div>`:''}
-  <div class="matrix-wrap"><table class="matrix kalm ${M?'month':''}"><thead><tr><th></th>${th}</tr></thead><tbody>${body}</tbody></table></div>
+  <div class="matrix-wrap"><table class="matrix kalm ${M?'month':''}"><thead><tr><th class="anath"><button class="tog" id="anaOpen">Analyse ›</button></th>${th}</tr></thead><tbody>${body}</tbody></table></div>
   ${leg?`<div class="legend">${leg}</div>`:''}
   ${sum}<div class="hint">Tipp auf eine Zelle öffnet den Tag. Tipp auf Geplant an einem künftigen Tag plant diesen Tag einzeln, z. B. Tennis.${symHint} Zukunft zeigt nur Geplant. Akzentlinie am Datum = neue Plan-Version ab diesem Tag.${M?' Kräftige Linien = Wochenanfang. <span class="land-hint">Querformat: Zahlen und alle Tageslinien.</span>':''} „Zeilen“ blendet Zeilen aus, auch in der Wochenkarte.</div>`;
   kalFit(); drawSparks(days);
   document.getElementById('rowsTog').onclick=()=>{S.kalRowsOpen=!S.kalRowsOpen;render()};
+  document.getElementById('anaOpen').onclick=()=>anaSheet(null);
   document.querySelectorAll('[data-row]').forEach(b=>b.onclick=()=>{const k=b.dataset.row;
     if(k==='*'){KROWS.forEach(([x])=>R[x]=true)}
     else if(R[k]&&nVis===1){toast('Eine Zeile bleibt');return}
@@ -2215,8 +2384,8 @@ function drawSparks(days){
   const cols=ths.length===n?ths.map(th=>{const r=th.getBoundingClientRect();return {l:r.left-x0,c:(r.left+th.clientLeft+r.right)/2-x0,r:r.right-x0}}):days.map((d,i)=>({l:i*cw,c:(i+0.5)*cw,r:(i+1)*cw}));
   const x=i=>cols[i].c, y=v=>pad+(H-2*pad)*(1-v/10);
   const vals=days.map(d=>{const o=dayOf(d);return o.future?null:symScore(o.sy)});
-  // zweite Serie „später am Tag“ (syA, heute nur über die Karte „Später am Tag“): dünn, grau, gestrichelt, unter der Morgenkurve
-  const valsA=days.map(d=>{const o=dayOf(d);return o.future?null:symScore(o.syA)});
+  // zweite Serie „später am Tag“ (letzter Eintrag des Tages, 1.0.29): dünn, grau, gestrichelt, unter der Morgenkurve
+  const valsA=days.map(d=>{const o=dayOf(d);const e=laterLast(o);return o.future||!e?null:symScore(e.sy)});
   const COL={c0:'var(--g0)',c2:'var(--g2)',c3:'var(--g3)',c4:'var(--g4)'};
   const f1=v=>v.toFixed(1);
   const rect=(i,fill)=>`<rect x="${f1(cols[i].l)}" y="0" width="${f1(cols[i].r-cols[i].l)}" height="${H}" fill="${fill}"/>`;
@@ -2243,7 +2412,9 @@ function daySheet(k){
   const tfTile=v=>`<span class="tf ${cls(v)}">${v??'–'}</span>`;
   const syTile=v=>v==null?'<span class="sy sytile">–</span>':`<span class="sy sytile ${clsSy(Math.round(v))}">${fmtN(v)}</span>`;
   const nx=dayOf(addD(d,1)); const nxSc=symScore(nx.sy); const nxLeer=nextFut||(nx.tf==null&&nxSc==null);
-  const scA=symScore(x.syA); const abRows=symRows(x); const abSyms=abRows.map(s=>({s,v:(x.syA||{})[s.id],m:syVal(x,s.id)})).filter(o=>o.v!=null&&o.v>(o.m??0)).sort((a,b)=>b.v-a.v);
+  // „Später am Tag“ (1.0.29): Kacheln zeigen den letzten Eintrag; je Eintrag eine Zeile mit Uhrzeit und den Symptomen, die höher als morgens sind
+  const LA=laterOf(x); const lastA=laterLast(x); const scA=lastA?symScore(lastA.sy):null; const tfA=laterTf(x); const abRows=symRows(x);
+  const abZeilen=LA.map(e=>({e,syms:abRows.map(s=>({s,v:(e.sy||{})[s.id],m:syVal(x,s.id)})).filter(o=>o.v!=null&&o.v>(o.m??0)).sort((a,b)=>b.v-a.v)}));
   const pv=P().versions.find(v=>v.from===k&&v.v>1);
   const nxRows=symRows(nx); const nxSyms=nxRows.map(s=>({s,v:syVal(nx,s.id)})).filter(o=>o.v>0).sort((a,b)=>b.v-a.v);
   // Aktivitäten ohne Block (Büro, Kochen, Tennis, Laufen, Pause) als Chip: Tipp → ändern oder löschen
@@ -2252,8 +2423,9 @@ function daySheet(k){
   const last=x.done.length?x.done.map(actChip).join(''):'<span class="act Pause">Pause</span>';
   const box=`<div class="dayx">
     ${future?`<div class="r"><span class="l">Geplant</span>${x.planned.map(chipOf).join('')||'<span class="hint">nichts geplant</span>'}</div>`:`<div class="r"><span class="l">Last</span>${last}</div>`}
-    <div class="r"><span class="l">Tag</span><span class="hint">Form</span>${tfTile(x.tf)}${x.tfA!=null?`<span class="tf small ${cls(x.tfA)}">${x.tfA}</span>`:''}<span class="hint">Sympt.</span>${syTile(symScore(x.sy))}${scA!=null?`<span class="sy sytile small ${clsSy(Math.round(scA))}" title="später">${fmtN(scA)}</span>`:''}<span class="hint">Schlaf</span><span style="font-size:12px;font-weight:600">${x.sleep==null?'–':x.sleep.toLocaleString('de-DE')+' h'+(x.sq?' '+x.sq.slice(0,1):'')}</span></div>
-    ${abSyms.length?`<div class="r"><span class="l">Später</span>${abSyms.map(o=>`<span class="sy ${clsSy(o.v)}"><span style="font-size:11px">${esc(symLabel(o.s,abRows))} </span>${o.v}</span>`).join('')}</div>`:''}
+    <div class="r"><span class="l">Tag</span><span class="hint">Form</span>${tfTile(x.tf)}${tfA!=null?`<span class="tf small ${cls(tfA)}">${tfA}</span>`:''}<span class="hint">Sympt.</span>${syTile(symScore(x.sy))}${scA!=null?`<span class="sy sytile small ${clsSy(Math.round(scA))}" title="später">${fmtN(scA)}</span>`:''}<span class="hint">Schlaf</span><span style="font-size:12px;font-weight:600">${x.sleep==null?'–':x.sleep.toLocaleString('de-DE')+' h'+(x.sq?' '+x.sq.slice(0,1):'')}</span></div>
+    ${x.scr==null?'':`<div class="r"><span class="l">Handy</span><span style="font-size:13px">${handyTxt(x)}</span></div>`}
+    ${abZeilen.map(z=>`<div class="r"><span class="l">Später ${laterZeit(z.e)}</span>${z.e.tf!=null?`<span class="hint">Form</span><span class="tf small ${cls(z.e.tf)}">${z.e.tf}</span>`:''}${z.syms.length?z.syms.map(o=>`<span class="sy ${clsSy(o.v)}"><span style="font-size:11px">${esc(symLabel(o.s,abRows))} </span>${o.v}</span>`).join(''):'<span class="hint">nichts höher als morgens</span>'}</div>`).join('')}
     ${x.note?`<div class="r" style="flex-wrap:nowrap;align-items:baseline"><span class="l">Notiz</span><span style="font-size:13px;flex:1;min-width:0">${esc(x.note)}</span></div>`:''}
     <div class="r"><span class="l">Folgetag</span>${nxLeer?'<span class="hint">noch keine Werte</span>':`<span class="hint">Form</span>${tfTile(nx.tf)}<span class="hint">Sympt.</span>${syTile(nxSc)}<span class="hint">am nächsten Morgen</span>`}</div>
     ${nxSyms.length?`<div class="r">${nxSyms.map(o=>`<span class="sy ${clsSy(o.v)}"><span style="font-size:11px">${esc(symLabel(o.s,nxRows))} </span>${o.v}</span>`).join('')}</div>`:''}
@@ -2265,6 +2437,7 @@ function daySheet(k){
   const journal=[...x.notes,...x.tests.map(t=>({k:'Test',t:`${t.n}: L ${t.l} · R ${t.r}`}))];
   openSheet(`<div class="daynav"><button class="chip sm" id="dPrev" aria-label="Vortag">‹<span class="dl"> Vortag</span></button><h3>${wd(d)}, ${fmt(d)}</h3><button class="chip sm" id="dNext" aria-label="Folgetag"${nextFut?' disabled':''}><span class="dl">Folgetag </span>›</button><button class="xbtn" id="dClose" aria-label="Schließen">✕</button></div>
   ${box}
+  ${future?'':'<button class="tog" id="dAna" style="font-size:13px;align-self:flex-start">Analyse: letzte 3 Tage ›</button>'}
   ${sessions||(x.done.some(a=>a.block||['K','I'].includes(a.type))?'<div class="hint">Training ohne Übungsliste erfasst.</div>':'<div class="hint">Kein Training an diesem Tag.</div>')}
   ${journal.length?`<div class="lbl">Journal</div><div class="list">${journal.map(n=>`<div class="item" style="padding:6px 0"><span class="badge">${n.k}</span><div class="t"><small style="color:var(--ink)">${esc(n.t)}</small></div></div>`).join('')}</div>`:''}
   ${future?'<div class="hint">Zukunft: nur Geplant.</div><button class="btn ghost" id="planDay">Diesen Tag planen</button>':`<div class="row"><button class="btn ghost" id="addTr">+ Training nachtragen</button><button class="btn ghost" id="addAk">+ Aktivität nachtragen</button></div>`}`,true);
@@ -2275,15 +2448,181 @@ function daySheet(k){
   const ak=document.getElementById('addAk'); if(ak)ak.onclick=()=>aktSheet(iso(d));
   document.querySelectorAll('#sheet [data-aedit2]').forEach(b=>b.onclick=()=>aktEditSheet(k,+b.dataset.aedit2,()=>daySheet(k)));
   const pd=document.getElementById('planDay'); if(pd)pd.onclick=()=>planSheet(k);
+  const da=document.getElementById('dAna'); if(da)da.onclick=()=>anaSheet(k);
   document.querySelectorAll('[data-cont2]').forEach(b=>b.onclick=()=>{closeSheet();startSession(b.dataset.cont2,iso(d));setTab('training')});
 }
 
+// ---------- Fokus (1.0.30, Ablauf vom Nutzer bestätigt 01.11.2026) ----------
+// Die wenigen Dinge, auf die der Nutzer in letzter Zeit achtet, weil sie helfen. S.fokus=[{d,t,text}] (d = Tag, t = Zeitpunkt), neuester zuletzt;
+// mehrmals am selben Tag ändern ersetzt den Fokus dieses Tages. Im Training oben eingeklappt („Fokus seit 09.11. ▸“); „Fokus ändern“ ist mit dem
+// bisherigen Text vorbelegt (Entwurf S.fokusDraft, speichert beim Tippen). Der frühere Fokus bleibt erhalten (Liste „früherer Fokus“, Analyse am Tag der Änderung).
+const fokusAkt=()=>{const f=Array.isArray(S.fokus)?S.fokus:[];return f.length?f[f.length-1]:null};
+function fokusHtml(){
+  const f=fokusAkt(); const alt=(S.fokus||[]).slice(0,-1).reverse(); const open=!!S.fokusOpen, edit=!!S.fokusEdit; const leer=!f||!f.text.trim();
+  const kopf=`<button class="fokush" id="fokusTog" aria-expanded="${open||edit}"><span class="fl">Fokus</span><span class="hint">${f?(leer?'leer seit ':'seit ')+dfmt(f.d):'noch keiner'}</span><span class="chev" aria-hidden="true">${open||edit?'▾':'▸'}</span></button>`;
+  if(edit)return `<section class="card fokus" id="fokus">${kopf}<textarea id="fokusTx" rows="4" placeholder="Worauf achtest du gerade, weil es hilft? Ein Satz je Zeile.">${esc(S.fokusDraft??(f?f.text:''))}</textarea>
+    <div class="row between" style="margin-top:8px"><button class="tog" id="fokusAb" style="font-size:13px">abbrechen</button><button class="btn primary" id="fokusOk">Speichern</button></div></section>`;
+  if(!open)return `<section class="card fokus" id="fokus">${kopf}</section>`;
+  return `<section class="card fokus" id="fokus">${kopf}${leer?'<div class="hint" style="margin-top:6px">Worauf achtest du gerade, weil es hilft? Die wenigen Dinge, die beim Training im Blick bleiben sollen.</div>':`<div class="fokustx" id="fokusText">${esc(f.text)}</div>`}
+    <div class="row between" style="margin-top:8px"><button class="tog" id="fokusEd" style="font-size:13px">${f?'Fokus ändern':'Fokus festlegen'}</button>${alt.length?`<button class="tog" id="fokusAltT" style="font-size:13px">früherer Fokus ${S.fokusAlt?'▾':'▸'}</button>`:''}</div>
+    ${S.fokusAlt&&alt.length?`<div class="fokusalt">${alt.map(o=>`<div><span class="nd">${dfmt(o.d)}</span><div class="fokustx sm">${o.text.trim()?esc(o.text):'leer'}</div></div>`).join('')}</div>`:''}</section>`}
+function fokusBind(){
+  const g=id=>document.getElementById(id);
+  const tg=g('fokusTog'); if(tg)tg.onclick=()=>{if(S.fokusEdit){S.fokusEdit=false;S.fokusOpen=false}else S.fokusOpen=!S.fokusOpen;render()};
+  const ed=g('fokusEd'); if(ed)ed.onclick=()=>{S.fokusEdit=true;if(S.fokusDraft==null){const f=fokusAkt();S.fokusDraft=f?f.text:''}render();const x=g('fokusTx');if(x){x.focus();x.setSelectionRange(x.value.length,x.value.length)}};
+  const tx=g('fokusTx'); if(tx)tx.addEventListener('input',()=>{S.fokusDraft=tx.value;save()});
+  const ab=g('fokusAb'); if(ab)ab.onclick=()=>{S.fokusEdit=false;S.fokusDraft=null;render()};
+  const ok=g('fokusOk'); if(ok)ok.onclick=()=>{const v=(g('fokusTx').value||'').trim();const f=fokusAkt();S.fokusEdit=false;S.fokusDraft=null;S.fokusOpen=true;
+    if(f&&f.text===v){render();toast('Fokus unverändert');return}
+    if(!f&&!v){render();return}
+    if(!Array.isArray(S.fokus))S.fokus=[];
+    const e={d:iso(today),t:Date.now(),text:v};
+    if(f&&f.d===iso(today))S.fokus[S.fokus.length-1]=e;else S.fokus.push(e);
+    save();render();toast('Fokus gespeichert')};
+  const at=g('fokusAltT'); if(at)at.onclick=()=>{S.fokusAlt=!S.fokusAlt;render()};
+}
+
+// ---------- Fragen und Überlegungen (1.0.30, eine Kategorie am Plan, Entscheidung 11.10.2026) ----------
+// Offene Fragen, Plan-Ideen, übergeordnete Richtung. S.fragen=[{id,d,t,n:[{d,t}],done}] (n = datierte Antworten oder Nachträge, done = Tag „erledigt“ oder null).
+// Offene oben (neueste zuerst), erledigte eingeklappt; Tipp öffnet den Eintrag (Text ändern, Nachtrag, erledigt, löschen mit einer Rückfrage).
+let FU_NEU=false;
+function fuNeueId(){return 'f'+Date.now().toString(36)+Math.floor(Math.random()*1e6).toString(36)}
+function fuHtml(){
+  const L=Array.isArray(S.fragen)?S.fragen:[]; const offen=L.filter(x=>!x.done).sort((a,b)=>b.d.localeCompare(a.d)); const erl=L.filter(x=>x.done).sort((a,b)=>b.done.localeCompare(a.done));
+  const row=x=>`<button class="item fu" data-fu="${esc(x.id)}" style="width:100%;text-align:left"><div class="t"><b style="font-weight:600">${esc(x.t)}</b><small>${dfmt(x.d)}${x.n.length?` · ${x.n.length} ${x.n.length===1?'Nachtrag':'Nachträge'}`:''}${x.done?' · erledigt '+dfmt(x.done):''}</small>${x.n.length?`<small class="fulast">${esc(x.n[x.n.length-1].t)}</small>`:''}</div><span class="chev" aria-hidden="true" style="color:var(--ink3)">›</span></button>`;
+  return `<section class="card" id="fuCard"><div class="nhead"><h2 style="margin:0">Fragen und Überlegungen${offen.length?` <span class="badge">${offen.length} offen</span>`:''}</h2>${FU_NEU?'':'<button class="nplus" id="fuPlus" aria-label="Frage oder Überlegung hinzufügen">+</button>'}</div>
+    ${FU_NEU?`<div class="nadd"><input type="text" id="fuTx" enterkeyhint="done" autocomplete="off" placeholder="Frage oder Idee für den Plan" value="${esc(S.fuDraft||'')}"><button class="nok" id="fuOk" aria-label="Speichern">✓</button></div>`:''}
+    <div class="list">${offen.map(row).join('')||(FU_NEU?'':'<div class="hint">Offene Fragen und Ideen für den Plan. „+“ legt eine an.</div>')}</div>
+    ${erl.length?`<button class="tog" id="fuErlT" style="font-size:13px;margin-top:6px">erledigt (${erl.length}) ${S.fuErl?'▾':'▸'}</button>${S.fuErl?`<div class="list">${erl.map(row).join('')}</div>`:''}`:''}</section>`}
+function frageSheet(id,re){
+  const x=(S.fragen||[]).find(o=>o.id===id); if(!x){re();return}
+  openSheet(`<h3>${x.done?'Erledigt '+dfmt(x.done):'Offen'} · seit ${dfmt(x.d)}</h3>
+    <textarea id="fuText" rows="3" aria-label="Frage oder Überlegung">${esc(x.t)}</textarea>
+    ${x.n.length?`<div class="list">${x.n.map(n=>`<div class="item" style="padding:6px 0"><div class="t"><small style="color:var(--ink)"><b>${dfmt(n.d)}</b> ${esc(n.t)}</small></div></div>`).join('')}</div>`:''}
+    <div class="nadd"><input type="text" id="fuN" enterkeyhint="done" autocomplete="off" placeholder="Antwort oder Nachtrag"><button class="nok" id="fuNok" aria-label="Nachtrag speichern">✓</button></div>
+    <button class="btn ${x.done?'ghost':'primary'} wide" id="fuDone">${x.done?'wieder offen':'erledigt'}</button>
+    <button class="tog danger" id="fuDel" style="align-self:flex-start;font-size:13px">löschen</button>`);
+  const tx=document.getElementById('fuText'); tx.addEventListener('input',()=>{const v=tx.value.trim();if(v){x.t=v;save()}});
+  const addN=()=>{const i=document.getElementById('fuN');const v=(i.value||'').trim();if(!v)return;x.n.push({d:iso(today),t:v});save();toast('Nachtrag gespeichert');frageSheet(id,re)};
+  document.getElementById('fuNok').onclick=addN; document.getElementById('fuN').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addN()}});
+  document.getElementById('fuDone').onclick=()=>{x.done=x.done?null:iso(today);save();toast(x.done?'Erledigt':'Wieder offen');backOrClose()};
+  document.getElementById('fuDel').onclick=()=>confirmSheet('Frage oder Überlegung löschen?',()=>{S.fragen=S.fragen.filter(o=>o.id!==id);save();toast('Gelöscht');re()},'Löschen');
+}
+
+// ---------- Analyse (1.0.29, Idee 10. und 11.10.2026, docs/STAND.md „Analyse-Ansicht“) ----------
+// Liste von Tagen, neueste oben, zum Zusammensuchen an schlechten Tagen: Belastung, Symptome morgens → „Später am Tag“ (je Eintrag mit Uhrzeit)
+// → nächster Morgen, Einheiten mit Position, Kennzeichen und Notizen, Änderungen des Tages. Filter: Zeitraum, Suche, Position, „Symptom ↑“.
+// Bewusst keine Zählung je Übung, keine markierten Verdächtigen, keine Trends (Regel „Der Nutzer vergleicht selbst“); die Symptomänderung hängt am Tag.
+const ANA={q:'',range:3,pos:'',sym:'',end:null,scroll:0};
+const ANA_RANGE=[[3,'3 Tage'],[14,'2 Wochen'],[90,'3 Monate']];
+const anaLow=v=>String(v||'').toLowerCase();
+// Treffer der Suche markieren (ohne reguläre Ausdrücke, Groß- und Kleinschreibung egal)
+function anaHl(t){const q=ANA.q.trim();const s=String(t??'');if(!q)return esc(s);const lo=s.toLowerCase(),ql=q.toLowerCase();let out='',i=0,j;
+  while((j=lo.indexOf(ql,i))>=0){out+=esc(s.slice(i,j))+'<mark class="anam">'+esc(s.slice(j,j+q.length))+'</mark>';i=j+q.length}return out+esc(s.slice(i))}
+// erster Tag, an dem eine Übung gemacht wurde (Kennzeichen „neu“)
+function anaErst(){const f={};Object.keys(S.days).sort().forEach(k=>(S.days[k].done||[]).forEach(a=>(a.ex||[]).forEach(i=>{if(i&&i.r&&!i.skip&&!f[i.id])f[i.id]=k})));return f}
+// „Symptom ↑“: später am Tag (ein Eintrag) oder am nächsten Morgen höher als morgens
+function anaHoeher(k,id){const x=S.days[k];const m=syVal(x,id);if(m==null)return false;
+  if(laterOf(x).some(e=>e.sy&&e.sy[id]!=null&&e.sy[id]>m))return true;
+  const nk=iso(addD(new Date(k+'T12:00:00'),1));if(nk>iso(today))return false;const v=syVal(S.days[nk],id);return v!=null&&v>m}
+// alles, was die Analyse zu einem Tag zeigt und durchsucht
+function anaTag(k,erst){
+  const x=S.days[k];if(!x)return null;
+  const ses=[],akt=[];
+  (x.done||[]).forEach(a=>{
+    if(a.ex){const ts=a.ex.map(i=>i&&i.t).filter(Boolean);
+      const ex=a.ex.filter(i=>i&&exById(i.id)).map(i=>{const e=exById(i.id);
+        const notes=[...(i.note?[i.note]:[]),...((S.exNotes||{})[i.id]||[]).filter(n=>n&&n.d===k&&n.t).map(n=>n.t)];
+        return {i,e,notes,done:!!i.r&&!i.skip,weg:!!i.skip||(!i.r&&!a.open),offen:!i.r&&!i.skip&&!!a.open,neu:!!i.r&&!i.skip&&erst[i.id]===k}});
+      ses.push({a,zeit:ts.length?hhmm(Math.min(...ts)):'',ex,stand:sessState(a,k)})}
+    else if(a.block)ses.push({a,zeit:'',ex:null,stand:'ohne Übungsliste'});
+    else akt.push(a)});
+  const inSes=new Set(ses.flatMap(o=>(o.ex||[]).map(z=>z.i.id)));
+  const exNotizen=Object.entries(S.exNotes||{}).flatMap(([id,arr])=>inSes.has(id)||!exById(id)?[]:(arr||[]).filter(n=>n&&n.d===k&&n.t).map(n=>({name:exById(id).name,t:n.t})));
+  const pv=P().versions.filter(v=>v.from===k&&v.v>1).map(v=>({b:'Plan v'+v.v,t:v.change}));
+  const ev=(P().events||[]).filter(e=>e.d===k).map(e=>({b:'Plan',t:e.t}));
+  const fk=(S.fokus||[]).filter(f=>f.d===k).map(f=>({b:'Fokus',t:f.text.trim()||'(leer)',pre:true}));
+  const jr=[...(x.note?[{b:'Notiz',t:x.note}]:[]),...(x.notes||[]).map(n=>({b:n.k||'Journal',t:n.t+(n.b?' ('+n.b+')':'')}))];
+  const leer=x.tf==null&&!Object.keys(x.sy||{}).length&&!laterOf(x).length&&!(x.done||[]).length&&!exNotizen.length&&!jr.length&&!pv.length&&!ev.length&&!fk.length&&!(x.chips||[]).length;
+  const text=anaLow([...ses.flatMap(o=>(o.ex||[]).flatMap(z=>[z.e.name,...z.notes])),...ses.map(o=>labelOf(o.a.block)),...akt.map(a=>aktLabel(a)+' '+(a.note||'')),...(x.chips||[]),...exNotizen.flatMap(n=>[n.name,n.t]),...fk.map(o=>o.t),...pv.map(o=>o.t),...ev.map(o=>o.t),...jr.map(o=>o.t)].join(' \n '));
+  return {k,x,ses,akt,exNotizen,aend:[...fk,...pv,...ev],jr,leer,text};
+}
+function anaPasst(o){
+  if(ANA.q.trim()&&!o.text.includes(ANA.q.trim().toLowerCase()))return false;
+  if(ANA.pos&&!o.ses.some(s=>(s.ex||[]).some(z=>z.done&&z.e.pos===+ANA.pos)))return false;
+  if(ANA.sym&&!anaHoeher(o.k,ANA.sym))return false;
+  return true}
+// Symptome: morgens | jede Erfassung „Später am Tag“ | nächster Morgen; nur Zeilen mit Änderung
+function anaSymTab(o){
+  const x=o.x; const nk=iso(addD(new Date(o.k+'T12:00:00'),1)); const n=nk<=iso(today)?S.days[nk]:null;
+  const morgen=x.tf!=null||Object.keys(x.sy||{}).length;
+  const cols=laterOf(x).map(e=>({h:'später<br>'+laterZeit(e),tf:e.tf,sy:e.sy||{}}));
+  if(n&&(n.tf!=null||Object.keys(n.sy||{}).length))cols.push({h:'Folgetag',tf:n.tf,sy:n.sy||{}});
+  if(!morgen)return cols.length?'<div class="anaq">Kein Morgen-Check-in.</div>':'';
+  if(!cols.length)return '<div class="anaq">Noch nichts später erfasst.</div>';
+  const syms=symList().filter(s=>{const m=syVal(x,s.id);return cols.some(c=>c.sy[s.id]!=null&&c.sy[s.id]!==m)});
+  const tfAnders=cols.some(c=>c.tf!=null&&c.tf!==x.tf);
+  if(!syms.length&&!tfAnders)return '<div class="anaq">Später und am Folgetag keine Änderung.</div>';
+  const zelle=(v,m,tf)=>{if(v==null)return '<td><span class="sy same">·</span></td>';const c=tf?'tf '+cls(v):'sy '+clsSy(v);return `<td><span class="${c}${v===m?' same':''}${!tf&&m!=null&&v>m?' up':''}">${v}</span></td>`};
+  let h=`<div class="anasy"><table><thead><tr><th></th><th>morgens</th>${cols.map(c=>`<th>${c.h}</th>`).join('')}</tr></thead><tbody>`;
+  if(tfAnders)h+=`<tr><td>Tagesform</td><td>${x.tf==null?'<span class="sy same">·</span>':`<span class="tf ${cls(x.tf)}">${x.tf}</span>`}</td>${cols.map(c=>zelle(c.tf,x.tf,true)).join('')}</tr>`;
+  syms.forEach(s=>{const m=syVal(x,s.id);h+=`<tr class="${ANA.sym===s.id?'hl':''}"><td>${esc(symLabel(s,symList()))}</td><td>${m==null?'<span class="sy same">·</span>':`<span class="sy ${clsSy(m)}">${m}</span>`}</td>${cols.map(c=>zelle(c.sy[s.id],m,false)).join('')}</tr>`});
+  return h+'</tbody></table></div>'}
+function anaTagHtml(o){
+  const x=o.x; const d=new Date(o.k+'T12:00:00');
+  const last=[...o.akt.map(a=>`<span class="act ${a.type}">${anaHl(aktLabel(a))}</span>${a.note?`<span class="hint">${anaHl(a.note)}</span>`:''}`),...(x.chips||[]).map(c=>`<span class="badge">${anaHl(c)}</span>`)].join('');
+  const trefferEx=z=>(ANA.pos&&z.e.pos===+ANA.pos)||(ANA.q.trim()&&(anaLow(z.e.name).includes(ANA.q.trim().toLowerCase())||z.notes.some(t=>anaLow(t).includes(ANA.q.trim().toLowerCase()))));
+  const ses=o.ses.map(sv=>`<div class="anas"><div class="sh"><span class="act ${sv.a.type}">${TYPES[sv.a.type]?TYPES[sv.a.type].l:sv.a.type}</span><b>${anaHl(labelOf(sv.a.block))}</b>${sv.zeit?`<span class="hint">${sv.zeit}</span>`:''}<span class="hint">· ${esc(sv.stand)}</span></div>
+    ${sv.ex?`<ul class="anaex">${sv.ex.map(z=>`<li class="${z.weg?'skip':''}${trefferEx(z)?' hit':''}"><span class="en"><b>${anaHl(z.e.name)}</b>${posOf(z.e.pos)?`<span class="pos">${esc(posName(z.e.pos))}</span>`:''}${z.neu?'<span class="badge neu">neu</span>':''}${z.i.extra?'<span class="badge">außerplanmäßig</span>':''}${z.i.pain?'<span class="badge prob">!</span>':''}${z.weg?'<span class="badge">weggelassen</span>':''}${z.offen?'<span class="badge">offen</span>':''}</span>${z.notes.map(t=>`<span class="ananote">${anaHl(t)}</span>`).join('')}</li>`).join('')}</ul>`:''}</div>`).join('');
+  const notizen=o.exNotizen.length?`<div class="anaj">${o.exNotizen.map(n=>`<div><span class="badge">Notiz</span><span><b style="font-weight:600;color:var(--ink)">${anaHl(n.name)}</b> ${anaHl(n.t)}</span></div>`).join('')}</div>`:'';
+  const aend=o.aend.length||o.jr.length?`<div class="anaj">${[...o.aend,...o.jr].map(c=>`<div><span class="badge">${esc(c.b)}</span><span${c.pre?' style="white-space:pre-line"':''}>${anaHl(c.t)}</span></div>`).join('')}</div>`:'';
+  return `<div class="anad"><button class="anah" data-anad="${o.k}" aria-label="${wd(d)}, ${fmt(d)}: Tagesdetail öffnen"><span class="dd">${wd(d)} ${fmt(d)}</span><span class="hint">Form</span><span class="tf ${cls(x.tf)}">${x.tf??'–'}</span><span class="hint">Schlaf ${x.sleep==null?'–':x.sleep.toLocaleString('de-DE')+' h'+(x.sq?' '+x.sq:'')}${x.scr==null?'':' · Handy '+fmtN(x.scr)+' h'}</span><span class="chev" aria-hidden="true">›</span></button>
+    ${last?`<div class="row" style="gap:6px">${last}</div>`:''}
+    ${anaSymTab(o)}
+    ${ses||(o.akt.length?'':'<div class="anaq">Kein Training.</div>')}
+    ${notizen}${aend}</div>`}
+function anaListe(){
+  const ende=ANA.end||iso(today); const e=new Date(ende+'T12:00:00'); const erst=anaErst();
+  const pool=[...Array(ANA.range).keys()].map(i=>iso(addD(e,-i))).map(k=>anaTag(k,erst)).filter(o=>o&&!o.leer);
+  const shown=pool.filter(anaPasst); const gefiltert=!!(ANA.q.trim()||ANA.pos||ANA.sym);
+  const L=document.getElementById('anaL'); if(!L)return;
+  const zr=(ANA_RANGE.find(r=>r[0]===ANA.range)||[0,''])[1];
+  L.innerHTML=shown.length?shown.map(anaTagHtml).join(''):`<div class="anaempty"><span>${gefiltert?'Keine Tage passen zu den Filtern.':'Keine Einträge in diesem Zeitraum.'}</span>${ANA.range<90?'<button class="tog" id="anaWeiter" style="font-size:13px">Zeitraum: 3 Monate</button>':''}</div>`;
+  document.getElementById('anaN').textContent=`${zr}${ANA.end&&ANA.end!==iso(today)?' bis '+dfmt(ANA.end):''} · `+(gefiltert?`${shown.length} von ${pool.length} Tagen passen`:`${pool.length} ${pool.length===1?'Tag':'Tage'} mit Einträgen`);
+  document.getElementById('anaX').hidden=!gefiltert;
+  document.getElementById('anaP').classList.toggle('on',!!ANA.pos); document.getElementById('anaS').classList.toggle('on',!!ANA.sym);
+  const w=document.getElementById('anaWeiter'); if(w)w.onclick=()=>{ANA.range=90;document.getElementById('anaR').value='90';anaListe()};
+  L.querySelectorAll('[data-anad]').forEach(b=>b.onclick=()=>{ANA.scroll=sheet.scrollTop;daySheet(b.dataset.anad);sheet.dataset.back='ana'})}
+// end = Tag, bis zu dem zurückgeschaut wird (null = heute); zurueck = Rückkehr aus dem Tagesdetail (Filter und Scrollstand bleiben)
+function anaSheet(end,zurueck){
+  if(!zurueck){ANA.q='';ANA.pos='';ANA.sym='';ANA.range=3;ANA.scroll=0;ANA.end=end&&end!==iso(today)?end:null}
+  const symOpts=symList().filter(s=>s.active||Object.values(S.days).some(x=>syVal(x,s.id)!=null));
+  openSheet(`<div class="daynav"><h3>Analyse</h3><button class="xbtn" id="anaC" aria-label="Schließen">✕</button></div>
+  <div class="anaf">
+    <input type="search" id="anaQ" placeholder="Suche in Notizen und Übungen, z. B. Knie" aria-label="Suche in Notizen und Übungen" autocomplete="off" value="${esc(ANA.q)}">
+    <div class="chips"><select class="chip sm anasel" id="anaR" aria-label="Zeitraum">${ANA_RANGE.map(([v,l])=>`<option value="${v}"${ANA.range===v?' selected':''}>${l}</option>`).join('')}</select>
+      <select class="chip sm anasel" id="anaP" aria-label="Position"><option value="">Position: alle</option>${POS.map(p=>`<option value="${p[0]}"${String(p[0])===ANA.pos?' selected':''}>${esc(posName(p[0]))}</option>`).join('')}</select>
+      <select class="chip sm anasel" id="anaS" aria-label="Symptom höher als morgens"><option value="">Symptom ↑: alle</option>${symOpts.map(s=>`<option value="${s.id}"${s.id===ANA.sym?' selected':''}>↑ ${esc(symName(s))}</option>`).join('')}</select></div>
+    <div class="row between"><span class="hint" id="anaN"></span><button class="tog" id="anaX" style="font-size:12px" hidden>Filter zurücksetzen</button></div>
+  </div>
+  <div class="anal" id="anaL"></div>
+  <div class="hint">Stellt nur zusammen, was erfasst ist, ohne Deutung. „Symptom ↑“: später am Tag oder am nächsten Morgen höher als morgens. Tipp auf einen Tag öffnet das Tagesdetail, Zurück führt hierher.</div>`,true);
+  // ein gesetzter Filter erweitert „3 Tage“ auf 3 Monate (Annahme, festgehalten in docs/STAND.md)
+  const weiter=()=>{if(ANA.range===3){ANA.range=90;document.getElementById('anaR').value='90';toast('Zeitraum auf 3 Monate erweitert')}};
+  document.getElementById('anaC').onclick=closeSheet;
+  document.getElementById('anaQ').addEventListener('input',e=>{const neu=!ANA.q.trim()&&e.target.value.trim();ANA.q=e.target.value;if(neu)weiter();anaListe()});
+  document.getElementById('anaR').onchange=e=>{ANA.range=+e.target.value;anaListe()};
+  document.getElementById('anaP').onchange=e=>{ANA.pos=e.target.value;if(ANA.pos)weiter();anaListe()};
+  document.getElementById('anaS').onchange=e=>{ANA.sym=e.target.value;if(ANA.sym)weiter();anaListe()};
+  document.getElementById('anaX').onclick=()=>{ANA.q='';ANA.pos='';ANA.sym='';document.getElementById('anaQ').value='';document.getElementById('anaP').value='';document.getElementById('anaS').value='';anaListe()};
+  anaListe(); if(zurueck)sheet.scrollTop=ANA.scroll||0}
+
 // ---------- Notiz, Aktivität, Rettung, Tests ----------
 function aktSheet(dateIso,preType){
-  let type=preType&&TYPES[preType]?preType:'Tennis',dur=type==='Laufen'?60:type==='Kochen'?120:90,int='mittel',more=false; const dk=typeof dateIso==='string'?dateIso:iso(today);
-  // ausgeblendete Kalenderzeilen Büro/Kochen: Typen erst über „weitere ▸“
-  const R=S.kalRows||{}; const hid=t=>(R.buero===false&&(t==='Buero'||t==='HalbBuero'))||(R.kochen===false&&t==='Kochen');
-  const draw=()=>{const all=['Tennis','Laufen','Kochen','Buero','HalbBuero','Pause'];const vis=all.filter(t=>more||type===t||!hid(t));
+  let type=preType&&TYPES[preType]?preType:'Tennis',dur=type==='Laufen'?60:90,int='mittel',more=false; const dk=typeof dateIso==='string'?dateIso:iso(today);
+  // ausgeblendete Kalenderzeile Büro: Typ erst über „weitere ▸“
+  const R=S.kalRows||{}; const hid=t=>R.buero===false&&t==='Buero';
+  const draw=()=>{const all=['Tennis','Laufen','Buero','Pause'];const vis=all.filter(t=>more||type===t||!hid(t));
     openSheet(`<h3>Aktivität${dk!==iso(today)?' · Nachtrag '+dfmt(dk):''}</h3><div class="chips">${vis.map(t=>`<button class="chip ${type===t?'on':''}" data-t="${t}">${TYPES[t].l}</button>`).join('')}${vis.length<all.length?'<button class="chip" id="akMore">weitere ▸</button>':''}</div>
     ${TYPES[type].fix?`<div class="hint">Dauer vorbelegt: ${TYPES[type].fix/60} h, keine Intensität</div>`:type==='Pause'?'<div class="hint">Bewusste Pause, ohne Dauer</div>':`<div class="lbl">Dauer</div><div class="chips">${[30,60,90,120].map(m=>`<button class="chip sm ${dur===m?'on':''}" data-d="${m}">${m} min</button>`).join('')}</div><div class="lbl">Intensität</div><div class="chips">${['leicht','mittel','hart'].map(i=>`<button class="chip sm ${int===i?'on':''}" data-i="${i}">${i}</button>`).join('')}</div>`}
     <input type="text" id="an" placeholder="Notiz, z. B. neue Schuhe"><button class="btn primary wide" id="as">Speichern</button>`);
@@ -2295,9 +2634,9 @@ function aktSheet(dateIso,preType){
 function aktEditSheet(dateIso,idx,after){
   const dd=ensureDay(dateIso); const a=dd.done[idx]; if(!a||a.block)return;
   let type=TYPES[a.type]?a.type:'Tennis',dur=a.dur&&!(TYPES[type]&&TYPES[type].fix)?a.dur:90,int=a.int||'mittel',note=a.note||'';
-  const R=S.kalRows||{}; const hid=t=>(R.buero===false&&(t==='Buero'||t==='HalbBuero'))||(R.kochen===false&&t==='Kochen'); let more=false;
+  const R=S.kalRows||{}; const hid=t=>R.buero===false&&t==='Buero'; let more=false;
   const keep=()=>{const i=document.getElementById('an');if(i)note=i.value};
-  const draw=()=>{const all=['Tennis','Laufen','Kochen','Buero','HalbBuero','Pause'];const vis=all.filter(t=>more||type===t||!hid(t));
+  const draw=()=>{const all=['Tennis','Laufen','Buero','Pause',...(['HalbBuero','Kochen'].includes(a.type)?[a.type]:[])];const vis=all.filter(t=>more||type===t||!hid(t));
     openSheet(`<h3>Aktivität ändern${dateIso!==iso(today)?' · '+dfmt(dateIso):''}</h3><div class="chips">${vis.map(t=>`<button class="chip ${type===t?'on':''}" data-t="${t}">${TYPES[t].l}</button>`).join('')}${vis.length<all.length?'<button class="chip" id="akMore">weitere ▸</button>':''}</div>
     ${TYPES[type].fix?`<div class="hint">Dauer vorbelegt: ${TYPES[type].fix/60} h, keine Intensität</div>`:type==='Pause'?'<div class="hint">Bewusste Pause, ohne Dauer</div>':`<div class="lbl">Dauer</div><div class="chips">${[...new Set([30,60,90,120,dur])].sort((x,y)=>x-y).map(m=>`<button class="chip sm ${dur===m?'on':''}" data-d="${m}">${m} min</button>`).join('')}</div><div class="lbl">Intensität</div><div class="chips">${['leicht','mittel','hart'].map(i=>`<button class="chip sm ${int===i?'on':''}" data-i="${i}">${i}</button>`).join('')}</div>`}
     <input type="text" id="an" placeholder="Notiz, z. B. neue Schuhe" value="${esc(note)}"><div class="row"><button class="btn primary" style="flex:1" id="aeSave">Speichern</button><button class="btn danger" id="aeDel">Löschen</button></div>`);
@@ -2311,8 +2650,9 @@ function aktEditSheet(dateIso,idx,after){
   draw();
 }
 // letzter bekannter Wert je Seite: zuerst Tageswerte (neueste zuerst; am selben Tag Assessment/Einzeltest vor Retest-Vorher-Wert), dann TESTVALS
-function lastTestVal(n,side){
-  const ok=v=>v!=null&&v!==''&&v!=='–'&&v!=='·';
+// want (1.0.28, für den Startwert eines Ziels bei Einheit „° / cm“): 'cm' nur Werte in cm, '°' nur Werte ohne cm; sonst jeder Wert
+function lastTestVal(n,side,want){
+  const ok=v=>v!=null&&v!==''&&v!=='–'&&v!=='·'&&(!want||(want==='cm')===/cm/.test(String(v)));
   const ks=Object.keys(S.days).filter(k=>k<=iso(today)).sort().reverse();
   for(const k of ks){const ts=(S.days[k].tests||[]).filter(x=>x.n===n);for(let j=ts.length-1;j>=0;j--){if(ok(ts[j][side]))return ts[j][side]}
     const vs=[];(S.days[k].done||[]).forEach(a=>(a.ex||[]).forEach(i=>{if(i.rt&&i.rt.test===n&&i.rt.vor)vs.push(i.rt.vor)}));for(let j=vs.length-1;j>=0;j--){if(ok(vs[j][side]))return vs[j][side]}}
@@ -2334,8 +2674,13 @@ function goalStr(z){return `${goalName(z)} · Ziel ${goalVal(z.test,z.target)} �
 // Abschnitte bleiben beim Umbruch zusammen („zuletzt 5 cm“ nicht zerrissen)
 const nw=t=>`<span style="white-space:nowrap">${esc(t)}</span>`;
 const goalHtml=z=>`<b>${esc(goalName(z))}</b> · ${nw('Ziel '+goalVal(z.test,z.target))} · ${nw(goalLast(z))}`;
-// Absicht der Übung (S.exTests[exId] = [{test, side}], der erste ist primär); Ziel nur, wenn Test und (ermittelte) Seite übereinstimmen
+// Absicht der Übung (S.exTests[exId] = [{test, side}]); Ziel nur, wenn Test und (ermittelte) Seite übereinstimmen.
+// Primär (1.0.27, Wunsch des Nutzers 08.10.2026): je Testgruppe (Table, Bewegung, Eigene) der oberste Test der Liste; vorher nur der erste der Liste.
 const exTests=exId=>(S.exTests||{})[exId]||[];
+const testGrp=n=>{const t=testOf(n);return t&&TEST_GRUPPEN.includes(t.g)?t.g:'Eigene'};
+const primIdx=ts=>{const g=new Set(),o=new Set();ts.forEach((t,i)=>{const x=testGrp(t.test);if(!g.has(x)){g.add(x);o.add(i)}});return o};
+// Anzeige nach Gruppe geordnet (Table, Bewegung, Eigene), innerhalb der Gruppe in Listenfolge; i = Position in der Liste
+const nachGrp=ts=>ts.map((t,i)=>({t,i,g:TEST_GRUPPEN.indexOf(testGrp(t.test))})).sort((a,b)=>a.g-b.g||a.i-b.i);
 const zielOf=t=>P().ziele.find(z=>z.test===t.test&&(z.side||'')===(t.side||''))||null;
 // Seite der Absicht (Entscheidung 02.10.2026): l/r fest, b beide Seiten, a Seite der Ausführung, g Gegenseite (a und g bei getrennten Übungen).
 // a und g ergeben sich aus der Ausführung: Plan-Position „nur links“/„nur rechts“/„beide Seiten“; ohne bekannte Ausführung beide Seiten.
@@ -2358,9 +2703,15 @@ function goalSheet(z,after){
   let test=z?z.test:null, side=z?(z.side||'l'):'l', val=z?z.target:null, pick=!z;
   const unit=()=>(testOf(test)||{}).u||'';
   const yn=()=>unit()==='ja/nein';
-  const stepOf=()=>/°/.test(unit())?5:1;
-  // Startwert bei neuer Testwahl: letzter Messwert in der Einheit des Tests, sonst 0
-  const startVal=()=>{if(yn())return 'ja';const raw=lastTestVal(test,side||'l');if(/°/.test(unit())&&/cm/.test(String(raw||'')))return 0;const n=testNum(raw)??0;return stepOf()===5?Math.round(n/5)*5:n};
+  // 1.0.28 (Wunsch des Nutzers 08.10.2026): bei „° / cm“ (Hüftbeugung) Ziel wahlweise in Grad oder cm. Grad als Zahl wie bisher, cm als Text „6 cm“ wie Messwerte.
+  const mixed=()=>unit()==='° / cm';
+  let gu=mixed()&&/cm/.test(String(val??''))?'cm':'°';
+  const stepOf=()=>mixed()?(gu==='cm'?1:5):/°/.test(unit())?5:1;
+  const zahl=v=>typeof v==='number'?v:(testNum(v)??0);
+  const ablegen=n=>mixed()&&gu==='cm'?n.toLocaleString('de-DE')+' cm':n;
+  // Startwert: letzter Messwert in der Einheit des Ziels (bei neuer Testwahl die Einheit des letzten Messwerts), sonst 0
+  const startVal=()=>{if(yn())return 'ja';if(mixed()){const n=testNum(lastTestVal(test,side||'l',gu))??0;return ablegen(gu==='°'?Math.round(n/5)*5:n)}
+    const raw=lastTestVal(test,side||'l');if(/°/.test(unit())&&/cm/.test(String(raw||'')))return 0;const n=testNum(raw)??0;return stepOf()===5?Math.round(n/5)*5:n};
   const draw=()=>{
     const single=test&&testSingle(test);
     const TL=testList();
@@ -2368,16 +2719,18 @@ function goalSheet(z,after){
     openSheet(`<h3>${z?'Ziel ändern':'Neues Ziel'}</h3>
     ${pick?`<div class="lbl">Test</div>${list}`:`<button class="goalpick" id="gtest"><span>Test: <b>${esc(testShort(test))}</b> <span class="go">· ändern</span></span></button>
     ${single?'':`<div class="row between"><span class="lbl">Seite</span><div class="chips">${[['l','links'],['r','rechts']].map(([k,l])=>`<button class="chip sm ${side===k?'on':''}" data-gs="${k}">${l}</button>`).join('')}</div></div>`}
+    ${mixed()?`<div class="row between"><span class="lbl">Einheit</span><span class="seg" id="gunit"><button data-gu="°" class="${gu==='°'?'on':''}">Grad</button><button data-gu="cm" class="${gu==='cm'?'on':''}">cm</button></span></div>`:''}
     <div class="row between"><span class="lbl">Zielwert</span>${yn()?`<div class="chips">${['ja','nein'].map(x=>`<button class="chip ${val===x?'on':''}" data-gyn="${x}">${x}</button>`).join('')}</div>`
       :`<div class="step"><button data-gv="-1" aria-label="Zielwert weniger">−</button><span id="gval">${goalVal(test,val)}</span><button data-gv="1" aria-label="Zielwert mehr">+</button></div>`}</div>
     <div class="hint">Der letzte Messwert erscheint neben dem Ziel.</div>
     <button class="btn primary wide" id="gsave">Speichern</button>${z?'<button class="btn danger wide" id="gdel">Ziel löschen</button>':''}`}`);
-    document.querySelectorAll('#sheet [data-gt]').forEach(b=>b.onclick=()=>{const t=TL[+b.dataset.gt];if(t.n!==test){test=t.n;if(testSingle(test))side='';else if(!side)side='l';val=startVal()}pick=false;draw()});
+    document.querySelectorAll('#sheet [data-gt]').forEach(b=>b.onclick=()=>{const t=TL[+b.dataset.gt];if(t.n!==test){test=t.n;if(testSingle(test))side='';else if(!side)side='l';if(mixed())gu=/cm/.test(String(lastTestVal(test,side||'l')??''))?'cm':'°';val=startVal()}pick=false;draw()});
     if(pick)return;
     document.getElementById('gtest').onclick=()=>{pick=true;draw()};
     document.querySelectorAll('#sheet [data-gs]').forEach(b=>b.onclick=()=>{side=b.dataset.gs;document.querySelectorAll('#sheet [data-gs]').forEach(c=>c.classList.toggle('on',c===b))});
     document.querySelectorAll('#sheet [data-gyn]').forEach(b=>b.onclick=()=>{val=b.dataset.gyn;document.querySelectorAll('#sheet [data-gyn]').forEach(c=>c.classList.toggle('on',c===b))});
-    document.querySelectorAll('#sheet [data-gv]').forEach(b=>b.onclick=()=>{val=Math.max(0,(typeof val==='number'?val:0)+(+b.dataset.gv)*stepOf());document.getElementById('gval').textContent=goalVal(test,val)});
+    document.querySelectorAll('#sheet [data-gv]').forEach(b=>b.onclick=()=>{val=ablegen(Math.max(0,zahl(val)+(+b.dataset.gv)*stepOf()));document.getElementById('gval').textContent=goalVal(test,val)});
+    document.querySelectorAll('#sheet [data-gu]').forEach(b=>b.onclick=()=>{if(gu===b.dataset.gu)return;gu=b.dataset.gu;val=startVal();draw()});
     document.getElementById('gsave').onclick=()=>{
       const nz={test,side:testSingle(test)?'':side,target:val};
       if(z){if(z.test===nz.test&&z.side===nz.side&&z.target===nz.target){toast('Ziel unverändert');after();return}Object.assign(z,nz)}
@@ -2390,12 +2743,13 @@ function goalSheet(z,after){
   };
   draw();
 }
-// Absicht der Übung bearbeiten: Liste mit „primär“, „↑“, „−“ und „+ Test“; Übernehmen schreibt S.exTests, Abbruch über den Hintergrund verwirft
+// Absicht der Übung bearbeiten: Liste nach Gruppe, je Gruppe „primär“ (oberster), „↑“ macht einen Test in seiner Gruppe primär, „−“, „+ Test“; Übernehmen schreibt S.exTests, Abbruch über den Hintergrund verwirft
 function exTestsSheet(e,after){
   const orig=exTests(e.id).map(t=>({test:t.test,side:t.side||''}));
   let list=orig.map(t=>Object.assign({},t)), pick=false, test=null;
   const draw=()=>{
-    const rows=list.map((t,i)=>`<div class="item goal"><div class="t"><b>${esc(goalName(t))}</b>${i===0?' <span class="badge">primär</span>':''}</div>${i>0?`<button class="chip sm" data-xtup="${i}" aria-label="${esc(goalName(t))} primär machen">↑</button>`:''}<button class="chip sm" data-xtrm="${i}" aria-label="${esc(goalName(t))} entfernen">−</button></div>`).join('')||'<div class="hint">Noch kein Test gewählt.</div>';
+    const pi=primIdx(list);
+    const rows=nachGrp(list).map(({t,i})=>`<div class="item goal"><div class="t"><b>${esc(goalName(t))}</b>${pi.has(i)?' <span class="badge">primär</span>':''}<small>${esc(testGrp(t.test))}</small></div>${!pi.has(i)?`<button class="chip sm" data-xtup="${i}" aria-label="${esc(goalName(t))} primär machen">↑</button>`:''}<button class="chip sm" data-xtrm="${i}" aria-label="${esc(goalName(t))} entfernen">−</button></div>`).join('')||'<div class="hint">Noch kein Test gewählt.</div>';
     const TL=testList();
     const tl=`<div class="list">${TL.map((t,i)=>`<button class="item" style="width:100%;text-align:left" data-xt="${i}"><div class="t"><b>${esc(t.n)}</b><small>${esc(t.u)}</small></div><span class="badge">${t.g}</span></button>`).join('')}</div>`;
     openSheet(`<h3>Soll verbessern · ${esc(e.name)}</h3><div class="list">${rows}</div>
@@ -2468,14 +2822,28 @@ function removeTest(n){
   if(Array.isArray(S.customTests))S.customTests=S.customTests.filter(t=>!(t&&t.n===n));
   if(TESTS.some(t=>t.n===n)){S.testDeleted=Array.isArray(S.testDeleted)?S.testDeleted:[];if(!S.testDeleted.includes(n))S.testDeleted.push(n)}
   if(S.testAssess)delete S.testAssess[n];
+  if(S.testInfo)delete S.testInfo[n];
   addEvent(`Test ${n}: gelöscht`);
 }
 // Test öffnen (Tipp auf den Namen in der Tabelle): Angaben, Schalter „im Assessment“ (ein Tipp, speichert sofort), ganz unten „Test löschen“ mit genau einer Rückfrage
 function testInfoSheet(t,after){
-  const draw=()=>{const an=testInAssess(t);
+  // 1.0.26: Beschreibung und Video (optional). Anzeige als Text bzw. „▶ Video öffnen“; „bearbeiten“ öffnet Feld und Link, beides speichert beim Tippen, „fertig“ schließt
+  let ed=false, vorher=null;
+  const draw=()=>{const an=testInAssess(t), inf=testInfoOf(t.n), url=normUrl(inf.video);
+    const anzeige=(inf.text?`<div class="tdesc" id="tiText">${esc(inf.text)}</div>`:'')+(url?`<button class="btn ghost" id="tiVid">▶ Video öffnen</button>`:'')
+      +`<div class="row" style="justify-content:flex-end"><button class="tog" id="tiEd" style="font-size:13px">${inf.text||url?'Beschreibung und Video bearbeiten':'+ Beschreibung oder Video'}</button></div>`;
+    const feld=`<div class="lbl">Beschreibung</div><textarea id="tiTx" rows="8" placeholder="Ausführung, worauf achten, wie werten">${esc(inf.text||'')}</textarea>
+      <div class="lbl">Video-Link</div><input type="url" id="tiUrl" inputmode="url" placeholder="https://…" value="${esc(inf.video||'')}">
+      <div class="row" style="justify-content:flex-end"><button class="tog" id="tiOk" style="font-size:13px">fertig</button></div>`;
     openSheet(`<h3>${esc(t.n)}</h3><div class="hint" id="tiAngaben">${[t.u?'Einheit '+esc(t.u):'',t.single?'ein Wert':'links und rechts','Gruppe '+esc(t.g)].filter(Boolean).join(' · ')}</div>
+    ${ed?feld:anzeige}
     <div class="row between"><span class="lbl">im Assessment</span><button class="chip sm ${an?'on':''}" id="tia" aria-pressed="${an}">${an?'ja':'nein'}</button></div>
     <div style="margin-top:22px"><button class="btn danger wide" id="tidel">Test löschen</button></div>`);
+    const tv=document.getElementById('tiVid'); if(tv)tv.onclick=()=>openVideo(url);
+    const te=document.getElementById('tiEd'); if(te)te.onclick=()=>{ed=true;vorher=JSON.stringify(testInfoOf(t.n));draw();const x=document.getElementById('tiTx');if(x)try{x.focus({preventScroll:true})}catch(e){}};
+    const tx=document.getElementById('tiTx'); if(tx)tx.oninput=()=>{setTestInfo(t.n,'text',tx.value);save()};
+    const tu=document.getElementById('tiUrl'); if(tu)tu.oninput=()=>{setTestInfo(t.n,'video',tu.value);save()};
+    const ok=document.getElementById('tiOk'); if(ok)ok.onclick=()=>{fertig();draw()};
     document.getElementById('tia').onclick=()=>{S.testAssess=S.testAssess&&typeof S.testAssess==='object'?S.testAssess:{};
       if(!an===!!t.a)delete S.testAssess[t.n];else S.testAssess[t.n]=!an;save();toast(!an?'Im Assessment':'Nicht im Assessment');draw()};
     document.getElementById('tidel').onclick=()=>{const us=testUsage(t.n);
@@ -2486,6 +2854,13 @@ function testInfoSheet(t,after){
       const body=us.any?`<div class="warn" id="tdelWo">Mit entfernt werden: ${liste}.${ein}</div>`:`<div class="hint" id="tdelWo">Zu diesem Test gibt es keine Messwerte, Ziele oder „Soll verbessern“.${ein}</div>`;
       confirmSheet('Test „'+esc(t.n)+'“ löschen?',()=>{removeTest(t.n);save();toast('Test gelöscht');after()},'Löschen',body)};
   };
+  // Bearbeiten beenden: Link vervollständigen, Text am Ende trimmen; bei Änderung Toast und Verlauf
+  const fertig=()=>{if(!ed)return;ed=false;const inf=testInfoOf(t.n);
+    setTestInfo(t.n,'text',(inf.text||'').trim());setTestInfo(t.n,'video',normUrl(inf.video));
+    const neu=testInfoOf(t.n),alt=vorher?JSON.parse(vorher):{};
+    if(JSON.stringify(neu)!==JSON.stringify(alt)){const w=[(neu.text||'')!==(alt.text||'')?'Beschreibung':'',(neu.video||'')!==(alt.video||'')?'Video-Link':''].filter(Boolean).join(' und ');
+      addEvent(`Test ${t.n}: ${w} ${neu.text||neu.video?'geändert':'entfernt'}`);toast('Gespeichert')}
+    save()};
   draw();
 }
 // Einen Test messen (Assessment, Einzeltest, Test-Retest). opts: {title, hint, initial:{l,r} (gespeicherte Form, z. B. 60, „6 cm“, „ja“), cb(val)};
@@ -2553,10 +2928,11 @@ function rtPairs(exId){const out=[];Object.keys(S.days).sort().forEach(k=>(S.day
 function rtStart(it,after){
   const go=t=>measureSheet(t,{title:'Vorher · '+testShort(t.n),hint:'Danach die Übung machen, dann „danach“ messen.',initial:{l:lastTestVal(t.n,'l'),r:lastTestVal(t.n,'r')},
     cb:val=>{it.rt={test:t.n,vor:val,nach:null};closeSheet();after()}});
-  const pt=exTests(it.id)[0]; const tz=pt&&testOf(pt.test);
-  if(tz){go(tz);return}
-  const TL=testList();
-  openSheet(`<h3>Welcher Test?</h3><div class="list">${TL.map((t,i)=>`<button class="item" style="width:100%;text-align:left" data-t1="${i}"><div class="t"><b>${esc(t.n)}</b><small>${esc(t.u)}</small></div><span class="badge">${t.g}</span></button>`).join('')||'<div class="hint">Kein Test vorhanden.</div>'}</div>`);
+  // ein primärer Test: sofort messen; mehrere (z. B. Table und Bewegung): die primären oben zur Wahl, darunter alle anderen
+  const ts=exTests(it.id),pi=primIdx(ts),prim=[...new Set(nachGrp(ts).filter(({i})=>pi.has(i)).map(({t})=>t.test))].map(testOf).filter(Boolean);
+  if(prim.length===1){go(prim[0]);return}
+  const TL=[...prim,...testList().filter(t=>!prim.includes(t))];
+  openSheet(`<h3>Welcher Test?</h3>${prim.length?'<div class="lbl" id="rtPrim">Primär für diese Übung</div>':''}<div class="list">${TL.map((t,i)=>(prim.length&&i===prim.length?'</div><div class="lbl">Andere Tests</div><div class="list">':'')+`<button class="item" style="width:100%;text-align:left" data-t1="${i}"><div class="t"><b>${esc(t.n)}</b><small>${esc(t.u)}</small></div><span class="badge">${t.g}</span></button>`).join('')||'<div class="hint">Kein Test vorhanden.</div>'}</div>`);
   document.querySelectorAll('#sheet [data-t1]').forEach(b=>b.onclick=()=>go(TL[+b.dataset.t1]));
 }
 function rtAfter(it,after){const t=testOf(it.rt.test);if(!t)return;
@@ -2746,6 +3122,59 @@ function importUebungen(obj,fname){
       addEvent(e.name+': neu angelegt (Import, '+(e.status==='aktiv'?'aktiv':'Testphase')+')')});
     save(); closeSheet(); render(); toast(neu.length===1?'1 Übung hinzugefügt':neu.length+' Übungen hinzugefügt')};
 }
+// Testdatei: {app:'MF-Log', art:'tests', format:1, tests:[{name, einheit, seiten, gruppe, assessment?, beschreibung?, video?}]}
+const TEST_FELDER=['name','einheit','seiten','gruppe','assessment','beschreibung','video'];
+function pruefeTests(obj){
+  const fehler=[], neu=[], info=[];
+  if(!obj||typeof obj!=='object'||obj.app!=='MF-Log'||obj.art!=='tests')return {fehler:['Keine MF-Log-Testdatei'],neu,info};
+  if(obj.format!==1)fehler.push('Unbekanntes Format „'+obj.format+'“, erwartet 1');
+  if(!Array.isArray(obj.tests)||!obj.tests.length){fehler.push('Die Datei enthält keine Tests');return {fehler,neu,info}}
+  const txt=v=>typeof v==='string', da=testList();
+  obj.tests.forEach((u,i)=>{
+    const nr='Test '+(i+1)+(u&&txt(u.name)&&u.name.trim()?' „'+u.name.trim()+'“':'');
+    if(!u||typeof u!=='object'||Array.isArray(u)){fehler.push(nr+': kein gültiger Eintrag');return}
+    const n0=fehler.length, f=m=>fehler.push(nr+': '+m);
+    const fremd=Object.keys(u).filter(k=>!TEST_FELDER.includes(k)); if(fremd.length)f('unbekannte Felder '+fremd.join(', '));
+    const name=txt(u.name)?u.name.trim().replace(/\s+/g,' '):''; if(!name)f('Name fehlt'); else if(name.length>80)f('Name länger als 80 Zeichen');
+    if(!TEST_EINHEITEN.includes(u.einheit))f('Einheit muss eine von '+TEST_EINHEITEN.join(', ')+' sein');
+    if(!['links und rechts','ein Wert'].includes(u.seiten))f('Seiten muss „links und rechts“ oder „ein Wert“ sein');
+    if(!TEST_GRUPPEN.includes(u.gruppe))f('Gruppe muss eine von '+TEST_GRUPPEN.join(', ')+' sein');
+    if(u.assessment!=null&&typeof u.assessment!=='boolean')f('assessment muss true oder false sein');
+    if(u.beschreibung!=null&&!txt(u.beschreibung))f('Beschreibung muss ein Text sein');
+    if(u.video!=null&&!txt(u.video))f('Video muss ein Text sein');
+    if(name&&obj.tests.slice(0,i).some(v=>v&&txt(v.name)&&testKey(v.name)===testKey(name)))f('Name kommt in der Datei doppelt vor');
+    if(fehler.length>n0)return;
+    const vorh=da.find(t=>testKey(t.n)===testKey(name));
+    if(!vorh)neu.push({n:name,u:u.einheit,g:u.gruppe,single:u.seiten==='ein Wert',a:!!u.assessment});
+    const text=txt(u.beschreibung)?u.beschreibung.trim():'', video=normUrl(u.video);
+    if(text||video)info.push({n:vorh?vorh.n:name,text,video,vorh:!!vorh});
+  });
+  return {fehler,neu,info};
+}
+// Vorschau und Übernahme: neue Tests anlegen; Beschreibung und Video nur dort eintragen, wo noch nichts steht (Vorhandenes bleibt)
+function importTests(obj,fname){
+  const {fehler,neu,info}=pruefeTests(obj);
+  if(fehler.length){
+    openSheet(`<h3>Tests importieren</h3><div class="impbox"><span>Datei: <b>${esc(fname)}</b></span></div>
+      <div class="warn" id="testFehler"><b>Datei nicht übernommen.</b> ${fehler.length} Fehler:<ul style="margin:6px 0 0;padding-left:18px">${fehler.slice(0,12).map(t=>`<li>${esc(t)}</li>`).join('')}${fehler.length>12?`<li>… und ${fehler.length-12} weitere</li>`:''}</ul></div>`);
+    return}
+  const leer=(n,f)=>!testInfoOf(n)[f];
+  const erg=info.filter(o=>(o.text&&leer(o.n,'text'))||(o.video&&leer(o.n,'video')));
+  const bleibt=info.filter(o=>o.vorh&&!erg.includes(o));
+  const nAlt=info.filter(o=>o.vorh).length;
+  openSheet(`<h3>Tests importieren</h3><div class="impbox"><span>Datei: <b>${esc(fname)}</b></span><span><b>${neu.length}</b> neu · <b>${erg.filter(o=>o.vorh).length}</b> vorhandene ergänzt</span></div>
+    ${neu.length?`<div class="list" id="testNeu">${neu.map(t=>`<div class="item"><div class="t"><b>${esc(t.n)}</b><small>${esc(t.u)} · ${t.single?'ein Wert':'links und rechts'} · ${esc(t.g)}${t.a?' · im Assessment':''}${info.some(o=>o.n===t.n&&o.text)?' · mit Beschreibung':''}</small></div></div>`).join('')}</div>`:''}
+    ${erg.some(o=>o.vorh)?`<div class="hint" id="testErg">Beschreibung oder Video ergänzt bei: ${erg.filter(o=>o.vorh).map(o=>esc(o.n)).join(', ')}</div>`:''}
+    ${bleibt.length?`<div class="hint" id="testBleibt">Schon mit Beschreibung, bleibt unverändert: ${bleibt.map(o=>esc(o.n)).join(', ')}</div>`:''}
+    ${neu.length||erg.length?`<div class="hint">Fügt nur hinzu. Messwerte, Plan und alles andere in ${esc(APP_NAME)} bleiben unverändert.</div>
+    <div class="row"><button class="btn primary" style="flex:1" id="testYes">Übernehmen</button></div>`:'<div class="hint" id="testNichts">Nichts Neues in der Datei.</div>'}`);
+  const yes=document.getElementById('testYes'); if(!yes)return;
+  yes.onclick=()=>{
+    S.customTests=Array.isArray(S.customTests)?S.customTests:[];
+    neu.forEach(t=>{S.customTests.push(t);if(S.testAssess)delete S.testAssess[t.n];addEvent(`Test ${t.n}: angelegt (Import)`)});
+    erg.forEach(o=>{if(o.text&&leer(o.n,'text'))setTestInfo(o.n,'text',o.text);if(o.video&&leer(o.n,'video'))setTestInfo(o.n,'video',o.video);if(o.vorh)addEvent(`Test ${o.n}: Beschreibung ergänzt (Import)`)});
+    save(); closeSheet(); render(); toast(neu.length?(neu.length===1?'1 Test hinzugefügt':neu.length+' Tests hinzugefügt'):'Beschreibungen ergänzt')};
+}
 // Import: Datei lesen, prüfen, Vorschau; „Ersetzen“ ist die Entscheidung (ein Dialog)
 function importFile(file){
   const rd=new FileReader();
@@ -2753,6 +3182,8 @@ function importFile(file){
   rd.onload=()=>{let obj=null;try{obj=JSON.parse(rd.result)}catch(e){}
     // Übungsdatei (z. B. vom Übungs-Agenten erstellt): fügt nur Übungen hinzu, in beiden Kanälen erlaubt
     if(obj&&obj.app==='MF-Log'&&obj.art==='uebungen'){importUebungen(obj,file.name);return}
+    // Testdatei (1.0.26): fügt Tests hinzu und ergänzt leere Beschreibungen und Video-Links, ersetzt nichts; in beiden Kanälen erlaubt
+    if(obj&&obj.app==='MF-Log'&&obj.art==='tests'){importTests(obj,file.name);return}
     if(!obj||obj.app!=='MF-Log'||!obj.daten||typeof obj.daten!=='object'){toast('Keine MF-Log-Exportdatei');return}
     const dt=obj.daten, days=Object.values(dt.days||{});
     const nTage=days.filter(d=>d&&(d.tf!=null||(d.done||[]).length||(d.notes||[]).length||(d.tests||[]).length)).length;
@@ -2778,7 +3209,7 @@ function applyTheme(){const t=S&&S.theme;if(t==='light'||t==='dark')document.doc
 function mehrSheet(){
   const age=exportAge(); const th=S.theme||'system';
   openSheet(`<h3>Mehr</h3>
-    <div class="setrow"><div class="kv"><b>Kanal</b><span>${esc(APP_NAME)}${TEST?' (Beispieldaten)':''}</span><b>Version</b><span>${APP_VERSION}</span>${NATIVE?`<b>Hülle</b><span id="huelleVer">${esc(huelleVersion())}</span>`:''}<b>Letzter Export</b><span id="lastExp">${S.lastExport?esc(dateDE(S.lastExport))+(age?` (vor ${age} Tag${age===1?'':'en'})`:' (heute)'):'noch nie'}</span></div></div>
+    <div class="setrow"><div class="kv"><b>Kanal</b><span>${esc(APP_NAME)}${TEST?' (Beispieldaten)':''}</span><b>Version</b><span>${APP_VERSION}</span>${NATIVE?`<b>Hülle</b><span id="huelleVer">${esc(huelleVersion())}</span>${handyKann()?`<b>Handyzeit</b><span id="hzMehr">${HANDY?'wird übernommen':'<button class="tog" id="hzErlM">erlauben</button>'}</span>`:''}`:''}<b>Letzter Export</b><span id="lastExp">${S.lastExport?esc(dateDE(S.lastExport))+(age?` (vor ${age} Tag${age===1?'':'en'})`:' (heute)'):'noch nie'}</span></div></div>
     <div class="setrow"><div class="lbl">Daten sichern</div><div class="row"><button class="btn primary" id="expBtn">Exportieren</button><button class="btn ghost" id="impBtn">Importieren</button></div>
       <input type="file" id="impFile" accept=".json,application/json" hidden>
       <div class="hint">Export als JSON-Datei, z. B. zum Ablegen in Google Drive. Import einer Sicherung ersetzt den ganzen Stand dieses Kanals; eine Übungsdatei fügt nur Übungen hinzu.</div></div>
@@ -2786,6 +3217,7 @@ function mehrSheet(){
     <div class="setrow" style="margin-top:18px">${TEST?'<button class="btn danger wide" id="resetBtn">Beispieldaten zurücksetzen</button>':'<button class="btn danger wide" id="wipeBtn">Alle Daten löschen</button>'}</div>`);
   // nach dem Export „Mehr“ neu zeichnen (Letzter Export: heute); mit Hülle erst nach dem Rückruf {ok:true} und nur, wenn das Sheet noch offen ist
   document.getElementById('expBtn').onclick=()=>exportData(()=>{if(document.getElementById('expBtn'))mehrSheet()});
+  const hzm=document.getElementById('hzErlM'); if(hzm)hzm.onclick=handyErlauben;
   const fi=document.getElementById('impFile');
   document.getElementById('impBtn').onclick=()=>fi.click();
   fi.onchange=()=>{const f=fi.files&&fi.files[0];if(f)importFile(f)};
@@ -2818,7 +3250,9 @@ function initPwa(){
 // Die installierte App bleibt oft über Nacht geöffnet; „heute“ ist beim Laden festgelegt, deshalb bei neuem Tag neu laden
 document.addEventListener('visibilitychange',()=>{if(document.hidden)return;const n=new Date();n.setHours(12,0,0,0);if(iso(n)!==iso(today)){save();location.reload()}});
 
-load(); applyTheme(); render(); initPwa(); initNative();
+// Handyzeit beim Start und bei jeder Rückkehr in die App (auch aus den Einstellungen)
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)handyLesen()});
+load(); applyTheme(); render(); initPwa(); initNative(); handyLesen();
 shAufraeumen(); // 1.0.22: nach einem Neuladen mit offenem Sheet den liegengebliebenen Eintrag {sheet:1} entfernen
 if(loadFehler)setTimeout(()=>toast('Gespeicherte Daten nicht lesbar. Kopie unter '+STORE_KEY+'-defekt.'),300);
 </script>
