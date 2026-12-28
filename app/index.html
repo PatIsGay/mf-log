@@ -620,7 +620,7 @@
 // /test/ (lokal, app/test/) oder ?kanal=test
 const KANAL = (window.MFLOG_KANAL) || (/\/(mf-)?test\//.test(location.pathname) || /[?&]kanal=test\b/.test(location.search) ? 'test' : 'app');
 const TEST = KANAL==='test';
-const APP_VERSION='1.0.32';
+const APP_VERSION='1.0.33';
 const STORE_KEY = TEST?'mflog-test-v1':'mflog-v1';
 const APP_NAME = TEST?'MF-Log Test':'MF-Log';
 document.title = APP_NAME;
@@ -669,9 +669,9 @@ if(NATIVE)window.MFNativeCb=function(token,json){
 // Angaben der Hülle aus info() für „Mehr“ ({version, flavor, android}); null = keine Brücke oder keine gültige Antwort
 let HUELLE=null;
 function initNative(){if(!NATIVE)return;nativeCall('info').then(r=>{HUELLE=r.ok&&r.data&&typeof r.data==='object'?r.data:null})}
-// ---------- Handyzeit (1.0.32, Wunsch 27.12.2026, docs/HUELLE.md Stufe HB) ----------
-// Bildschirmzeit je Tag: scr = Stunden, scrN = davon nachts (22 bis 6 Uhr), scrFrom = 'handy' (Hülle) oder 'hand'. Ein Tag geht von 6 bis 6 Uhr.
-// Fehlend bleibt leer, nie 0; von Hand Gesetztes überschreibt die Hülle nie. Ohne Hülle nur Eingabe von Hand.
+// ---------- Handyzeit (1.0.32, Wunsch 27.12.2026, docs/HUELLE.md Stufe HB; seit 1.0.33 nur noch automatisch, ohne Zeile im Check-in) ----------
+// Bildschirmzeit je Tag: scr = Stunden, scrN = davon nachts (22 bis 6 Uhr), scrFrom = 'handy' (Hülle) oder 'hand' (nur 1.0.32). Ein Tag geht von 6 bis 6 Uhr.
+// Fehlend bleibt leer, nie 0; von Hand Gesetztes überschreibt die Hülle nie. Gelesen werden beim Öffnen die letzten 14 Tage (mehr erlaubt die Brücke nicht).
 let HANDY=null; // null = Hülle kann es nicht oder noch nicht gefragt, sonst true/false = Zugriff erlaubt
 const handyKann=()=>nativeHas('usage');
 function handyLesen(){
@@ -679,7 +679,7 @@ function handyLesen(){
   nativeCall('usage','granted',null,null).then(r=>{
     const frei=r.ok&&r.data?!!r.data.granted:null, neu=frei!==HANDY; HANDY=frei;
     if(frei!==true){if(neu)handyZeigen();return}
-    nativeMitRueckruf('usage',['read',JSON.stringify({from:iso(addD(today,-7)),to:iso(today)})],'handy',a=>{if((a.ok&&handyUebernehmen(a.data))||neu)handyZeigen()})})}
+    nativeMitRueckruf('usage',['read',JSON.stringify({from:iso(addD(today,-13)),to:iso(today)})],'handy',a=>{if((a.ok&&handyUebernehmen(a.data))||neu)handyZeigen()})})}
 function handyUebernehmen(liste){
   let neu=false; const zahl=v=>typeof v==='number'&&isFinite(v)&&v>=0&&v<=25;
   (Array.isArray(liste)?liste:[]).forEach(t=>{
@@ -689,18 +689,9 @@ function handyUebernehmen(liste){
   if(neu)save();
   return neu}
 // Neu zeichnen nur dort, wo der Wert steht, und nie, während ein Feld offen ist
-function handyZeigen(){const a=document.activeElement;if((S.tab==='heute'||S.tab==='kal')&&!(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)))render();if(document.querySelector('#sheetbg.open #hzMehr'))mehrSheet()}
+function handyZeigen(){const a=document.activeElement;if(S.tab==='kal'&&!(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)))render();if(document.querySelector('#sheetbg.open #hzMehr'))mehrSheet()}
 function handyErlauben(){nativeCall('usage','request',null,null).then(r=>{if(!r.ok)toast('Einstellung lässt sich nicht öffnen')})}
 const handyTxt=x=>x.scr==null?'–':fmtN(x.scr)+' h'+(x.scrN?`, davon nachts ${fmtN(x.scrN)} h`:'');
-function handyZeile(y){
-  const erl=handyKann()&&HANDY===false;
-  const info=y.scrFrom==='handy'?`<span class="hint">vom Handy${y.scrN?', nachts '+fmtN(y.scrN)+' h':''}</span>`:erl?'<button class="tog" id="hzErl">vom Handy übernehmen</button>':y.scrFrom==='hand'&&HANDY?'<button class="tog" id="hzAuto">wieder vom Handy</button>':'';
-  return `<div class="row between" id="hzRow"><div class="lbl">Handy gestern</div><div class="step"><button id="hz-" aria-label="Handyzeit weniger">−</button><span id="hzv">${y.scr==null?'offen':fmtN(y.scr)+' h'}</span><button id="hz+" aria-label="Handyzeit mehr">+</button></div>${info}</div>`}
-function handyBind(y){
-  const g=(id,fn)=>{const b=document.getElementById(id);if(b)b.onclick=fn}, setze=v=>{y.scr=v;y.scrN=null;y.scrFrom='hand';render()};
-  // von Hand in halben Stunden; der erste Tipp auf „offen“ ergibt 3 h
-  g('hz-',()=>setze(y.scr==null?3:Math.max(0,Math.ceil(y.scr*2)/2-.5))); g('hz+',()=>setze(y.scr==null?3:Math.min(24,Math.floor(y.scr*2)/2+.5)));
-  g('hzErl',handyErlauben); g('hzAuto',()=>{y.scrFrom=null;handyLesen()})}
 const huelleVersion=()=>HUELLE&&HUELLE.version!=null&&String(HUELLE.version).trim()?'Version '+String(HUELLE.version).trim():'Version unbekannt';
 
 // ---------- Stammdaten (beide Kanäle) und Beispieldaten (nur Testkanal) ----------
@@ -1118,7 +1109,6 @@ function rHeute(){
       <div class="row between"><div class="lbl">Schlaf</div>
         <div class="step"><button id="sl-">−</button><span id="slv">${slShow==null?'offen':slShow.toLocaleString('de-DE')+' h'}</span><button id="sl+">+</button></div>
         <div class="chips">${['gut','mittel','schlecht'].map(q=>`<button class="chip sm ${sqShow===q?'on':''}" data-sq="${q}">${q}</button>`).join('')}</div></div>
-      ${handyZeile(y)}
       <div><div class="row between"><div class="row" style="gap:8px"><div class="lbl">Symptome</div><button class="tog" id="symManage">verwalten</button></div><button class="chip sm" id="wieGestern">wie gestern übernehmen</button></div>
         <div class="stack" style="margin-top:8px">${symRows(d).map(s=>`<div class="symrow"><div class="lbl">${esc(symName(s))}</div><div class="scale" data-sy="${s.id}">${[...Array(11).keys()].map(v=>`<button class="${syVal(d,s.id)===v?'on '+(v===0?'c0':clsSy(v)):''}" data-v="${v}">${v}</button>`).join('')}</div></div>`).join('')||'<div class="hint">Noch kein Symptom. Deine festen Symptome legst du unter „verwalten“ an.</div>'}</div>
         <div class="chips" style="margin-top:8px"><button class="chip sm" id="symMore">+ weiteres Symptom heute</button></div>
@@ -1180,7 +1170,6 @@ function rHeute(){
     document.getElementById('sl+').onclick=()=>{d.sleep=Math.min(14,(slShow??7)+0.5);if(d.sq==null)d.sq=sqShow;render()};
     document.querySelectorAll('[data-sq]').forEach(b=>b.onclick=()=>{d.sq=b.dataset.sq;render()});
     document.querySelectorAll('[data-sy]').forEach(sc=>sc.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sySet(d,sc.dataset.sy,+b.dataset.v);render()}));
-    handyBind(y);
     document.getElementById('symMore').onclick=symAddSheet;
     document.getElementById('symManage').onclick=()=>symManageSheet();
     document.getElementById('wieGestern').onclick=()=>{
@@ -3209,7 +3198,7 @@ function applyTheme(){const t=S&&S.theme;if(t==='light'||t==='dark')document.doc
 function mehrSheet(){
   const age=exportAge(); const th=S.theme||'system';
   openSheet(`<h3>Mehr</h3>
-    <div class="setrow"><div class="kv"><b>Kanal</b><span>${esc(APP_NAME)}${TEST?' (Beispieldaten)':''}</span><b>Version</b><span>${APP_VERSION}</span>${NATIVE?`<b>Hülle</b><span id="huelleVer">${esc(huelleVersion())}</span>${handyKann()?`<b>Handyzeit</b><span id="hzMehr">${HANDY?'wird übernommen':'<button class="tog" id="hzErlM">erlauben</button>'}</span>`:''}`:''}<b>Letzter Export</b><span id="lastExp">${S.lastExport?esc(dateDE(S.lastExport))+(age?` (vor ${age} Tag${age===1?'':'en'})`:' (heute)'):'noch nie'}</span></div></div>
+    <div class="setrow"><div class="kv"><b>Kanal</b><span>${esc(APP_NAME)}${TEST?' (Beispieldaten)':''}</span><b>Version</b><span>${APP_VERSION}</span>${NATIVE?`<b>Hülle</b><span id="huelleVer">${esc(huelleVersion())}</span>${handyKann()?`<b>Handyzeit</b><span id="hzMehr">${HANDY?'automatisch':'<button class="tog" id="hzErlM">erlauben</button>'}</span>`:''}`:''}<b>Letzter Export</b><span id="lastExp">${S.lastExport?esc(dateDE(S.lastExport))+(age?` (vor ${age} Tag${age===1?'':'en'})`:' (heute)'):'noch nie'}</span></div></div>
     <div class="setrow"><div class="lbl">Daten sichern</div><div class="row"><button class="btn primary" id="expBtn">Exportieren</button><button class="btn ghost" id="impBtn">Importieren</button></div>
       <input type="file" id="impFile" accept=".json,application/json" hidden>
       <div class="hint">Export als JSON-Datei, z. B. zum Ablegen in Google Drive. Import einer Sicherung ersetzt den ganzen Stand dieses Kanals; eine Übungsdatei fügt nur Übungen hinzu.</div></div>
